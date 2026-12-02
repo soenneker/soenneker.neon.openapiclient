@@ -10123,7 +10123,7 @@
           "Credentials"
         ],
         "summary": "Reveal a credential\u0027s secrets",
-        "description": "Returns the live \u0060api_token\u0060 and \u0060s3_secret_access_key\u0060 of an existing\ncredential, so a credential whose issuance response was lost can be\nrecovered without minting a new one.\n\nThis is a POST with an explicit \u0060/reveal\u0060 verb so the secrets never ride\na GET, where they would land in access logs, browser history and proxy\ncaches. Revoked and expired credentials return 404, as does a\n\u0060token_id\u0060 that does not belong to this project.\n\nA credential issued before secret retrieval was supported has no\nrecoverable secret and returns 409 \u2014 rotate it to obtain one.\n\n**Note**: This endpoint is currently in Beta.\n",
+        "description": "Returns the live \u0060api_token\u0060 and \u0060s3_secret_access_key\u0060 of an existing\ncredential, so a credential whose issuance response was lost can be\nrecovered without minting a new one.\n\nThis is a POST with an explicit \u0060/reveal\u0060 verb so the secrets never ride\na GET, where they would land in access logs, browser history and proxy\ncaches. Revoked and expired credentials return 404, as does a\n\u0060token_id\u0060 that does not belong to this project.\n\nA credential issued before secret retrieval was supported has no\nrecoverable secret and returns 409 \u2014 rotate it to obtain one.\n\nA credential whose AI Gateway policy is managed by Neon can\u0027t be\nrevealed and returns 403 with code \u0060AIGW_CREDENTIAL_NEON_MANAGED\u0060.\n\n**Note**: This endpoint is currently in Beta.\n",
         "operationId": "RevealCredential",
         "responses": {
           "200": {
@@ -10132,6 +10132,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CredentialSecret"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The credential\u0027s AI Gateway policy is managed by Neon, so it can\u0027t\nbe revealed (code \u0060AIGW_CREDENTIAL_NEON_MANAGED\u0060).\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeneralError"
                 }
               }
             }
@@ -10200,7 +10210,7 @@
           "Credentials"
         ],
         "summary": "Rotate a credential\u0027s secrets",
-        "description": "Replaces the secret material on an existing scoped credential in\nplace. \u0060token_id\u0060 is preserved \u2014 it is the \u0060AWS_ACCESS_KEY_ID\u0060 for\nS3-compatible clients, so the access key id your application already\nholds keeps working and only the secret changes. This is the analog of\nresetting a Postgres password, not of issuing a second credential.\n\nThe response carries the new \u0060api_token\u0060 and \u0060s3_secret_access_key\u0060\nexactly once. Rotation is **not** idempotent: retrying after an\nambiguous timeout mints another secret and supersedes the previous\nreplacement, so a retry does not recover a lost response \u2014 it only\ninvalidates the secret you did not receive. If you lose the response,\nissue a replacement credential and revoke this one.\n\nThe old secret stops authenticating as soon as the rotation commits.\nWhere a region caches credentials on its data-plane verifiers, a\nreplica may briefly keep accepting the old secret \u2014 and rejecting the\nnew one \u2014 until its cache entry expires; where it does not, the\ncutover is immediate apart from requests already in flight. Either way\nthe changeover is not atomic across replicas, so retry an unexpected\nauthentication failure right after rotating rather than treating the\nnew secret as bad. \u0060last_used_at\u0060 continues to report the logical\ncredential\u0027s prior usage and says nothing about whether the new secret\nhas been used yet.\n\nOnly a live, unexpired, unrevoked customer-managed (\u0060user\u0060) credential\non a live project and live branch is eligible. Anything else \u2014\nincluding the platform-internal \u0060function\u0060 and \u0060system\u0060 credentials \u2014\nis reported as not found, indistinguishable from an unknown\n\u0060token_id\u0060.\n\n**Note**: This endpoint is currently in Beta.\n",
+        "description": "Replaces the secret material on an existing scoped credential in\nplace. \u0060token_id\u0060 is preserved \u2014 it is the \u0060AWS_ACCESS_KEY_ID\u0060 for\nS3-compatible clients, so the access key id your application already\nholds keeps working and only the secret changes. This is the analog of\nresetting a Postgres password, not of issuing a second credential.\n\nThe response carries the new \u0060api_token\u0060 and \u0060s3_secret_access_key\u0060\nexactly once. Rotation is **not** idempotent: retrying after an\nambiguous timeout mints another secret and supersedes the previous\nreplacement, so a retry does not recover a lost response \u2014 it only\ninvalidates the secret you did not receive. If you lose the response,\nissue a replacement credential and revoke this one.\n\nThe old secret stops authenticating as soon as the rotation commits.\nWhere a region caches credentials on its data-plane verifiers, a\nreplica may briefly keep accepting the old secret \u2014 and rejecting the\nnew one \u2014 until its cache entry expires; where it does not, the\ncutover is immediate apart from requests already in flight. Either way\nthe changeover is not atomic across replicas, so retry an unexpected\nauthentication failure right after rotating rather than treating the\nnew secret as bad. \u0060last_used_at\u0060 continues to report the logical\ncredential\u0027s prior usage and says nothing about whether the new secret\nhas been used yet.\n\nOnly a live, unexpired, unrevoked customer-managed (\u0060user\u0060) credential\non a live project and live branch is eligible. Anything else \u2014\nincluding the platform-internal \u0060function\u0060 and \u0060system\u0060 credentials \u2014\nis reported as not found, indistinguishable from an unknown\n\u0060token_id\u0060.\n\nA credential whose AI Gateway policy is managed by Neon can\u0027t be\nrotated and returns 403 with code \u0060AIGW_CREDENTIAL_NEON_MANAGED\u0060.\n\n**Note**: This endpoint is currently in Beta.\n",
         "operationId": "RotateCredential",
         "responses": {
           "200": {
@@ -11579,7 +11589,8 @@
           "finalize_migration",
           "mark_migration_prepared",
           "update_catalog",
-          "epc_sync"
+          "epc_sync",
+          "epc_endpoint_intent"
         ],
         "type": "string",
         "description": "The action performed by the operation",
@@ -11730,6 +11741,10 @@
             {
               "value": "epc_sync",
               "name": "EpcSync"
+            },
+            {
+              "value": "epc_endpoint_intent",
+              "name": "EpcEndpointIntent"
             }
           ]
         }
@@ -16764,14 +16779,14 @@
           },
           "webhook_url": {
             "type": "string",
-            "description": "Destination URL that receives webhook event payloads."
+            "description": "Destination URL that receives webhook event payloads. Must use \u0060https://\u0060 and a public hostname:\n\u0060localhost\u0060, IP-address literals, hostnames that resolve to private or link-local addresses,\nURLs with embedded credentials, and Neon-hosted domains are rejected.\nThe one exception under the Neon domains is a Neon Functions invocation URL\n(\u0060https://br-\u003Cbranch_id\u003E-\u003Cslug\u003E.compute.c-\u003CN\u003E.\u003Cregion\u003E.aws.neon.tech/...\u0060), which is accepted.\n"
           },
           "enabled_events": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/NeonAuthWebhookConfigEnabledEventsItem"
             },
-            "description": "Event types that trigger this webhook. Covers user lifecycle, email/OTP delivery, organization invitations, and phone verification events; see the enum for exact values."
+            "description": "Event types that trigger this webhook. Covers user lifecycle, email/OTP delivery, organization invitations, and phone verification events; see the enum for exact values.\n\n\u0060send.otp\u0060 fires whenever an email OTP is sent and, when the phone number plugin is enabled, whenever a phone OTP is sent (\u0060delivery_preference: \u0022sms\u0022\u0060).\nIt also fires for a first-time email OTP sign-in where no user exists yet: the payload\u0027s \u0060user\u0060 then contains only \u0060email\u0060 (lowercased)\nand \u0060event_data.user_exists\u0060 is \u0060false\u0060. For an existing user, \u0060user\u0060 carries the full user object and \u0060user_exists\u0060 is \u0060true\u0060.\nA failed \u0060send.otp\u0060 delivery for an email OTP is logged and the sign-in request still returns 200, so the response does not reveal whether an account exists.\n"
           },
           "timeout_seconds": {
             "maximum": 10,
@@ -16780,7 +16795,8 @@
             "description": "Maximum time, in seconds, to wait for a response from the webhook endpoint.",
             "default": 5
           }
-        }
+        },
+        "description": "Webhook configuration for Neon Auth. Each delivery is an HTTPS POST carrying the headers\n\u0060Neon-Better-Auth-Signature\u0060, \u0060Neon-Better-Auth-Signature-Kid\u0060, \u0060Neon-Better-Auth-Timestamp\u0060,\n\u0060Neon-Better-Auth-Event-Type\u0060, \u0060Neon-Better-Auth-Event-Id\u0060 and \u0060Neon-Better-Auth-Delivery-Attempt\u0060.\nThe \u0060X-Neon-*\u0060 headers (\u0060X-Neon-Signature\u0060, \u0060X-Neon-Signature-Kid\u0060, and so on) carry identical values and are deprecated.\nThe signature is an Ed25519 (\u0060EdDSA\u0060) detached JWS (\u0060\u003Cheader\u003E..\u003Csignature\u003E\u0060) over \u0060\u003Ctimestamp\u003E.\u003Cbase64url(body)\u003E\u0060,\nwhere \u0060\u003Ctimestamp\u003E\u0060 is the \u0060Neon-Better-Auth-Timestamp\u0060 value (Unix milliseconds) and \u0060body\u0060 is the raw request body.\nVerify it with the key whose \u0060kid\u0060 matches \u0060Neon-Better-Auth-Signature-Kid\u0060 from \u0060\u003Cauth base URL\u003E/.well-known/jwks.json\u0060.\n"
       },
       "NeonAuthOAuthProvider": {
         "required": [
@@ -17120,7 +17136,7 @@
           },
           "disable_sign_up": {
             "type": "boolean",
-            "description": "Whether to disable new user sign ups"
+            "description": "Whether to disable new user sign ups. When true, email and password sign-up is rejected, and an email OTP sign-in\nfor an email with no account returns the same response as for a known account but sends no OTP, so the\nsubsequent verification fails with \u0060INVALID_OTP\u0060. Existing users are unaffected.\n"
           },
           "revoke_sessions_on_password_reset": {
             "type": "boolean",
@@ -17156,7 +17172,7 @@
           },
           "disable_sign_up": {
             "type": "boolean",
-            "description": "Whether to disable new user sign ups. When omitted, the current setting is not changed."
+            "description": "Whether to disable new user sign ups. When true, email and password sign-up is rejected, and an email OTP sign-in\nfor an email with no account returns the same response as for a known account but sends no OTP, so the\nsubsequent verification fails with \u0060INVALID_OTP\u0060. Existing users are unaffected. When omitted, the current setting is not changed.\n"
           },
           "revoke_sessions_on_password_reset": {
             "type": "boolean",

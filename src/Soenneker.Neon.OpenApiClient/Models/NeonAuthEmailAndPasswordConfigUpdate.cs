@@ -40,7 +40,7 @@ namespace Soenneker.Neon.OpenApiClient.Models
         /// <summary>Whether users are automatically signed in after verifying their email</summary>
         public bool? AutoSignInAfterVerification { get => _explicitNullValueAutoSignInAfterVerification; set { _explicitNullValueAutoSignInAfterVerification = value; AdditionalData?.Remove("auto_sign_in_after_verification"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_sign_in_after_verification"); else _explicitNullProperties?.Remove("auto_sign_in_after_verification"); } }
         private bool? _explicitNullValueAutoSignInAfterVerification = default!;
-        /// <summary>Whether to disable new user sign ups. When omitted, the current setting is not changed.</summary>
+        /// <summary>Whether to disable new user sign ups. When true, email and password sign-up is rejected, and an email OTP sign-infor an email with no account returns the same response as for a known account but sends no OTP, so thesubsequent verification fails with `INVALID_OTP`. Existing users are unaffected. When omitted, the current setting is not changed.</summary>
         public bool? DisableSignUp { get => _explicitNullValueDisableSignUp; set { _explicitNullValueDisableSignUp = value; AdditionalData?.Remove("disable_sign_up"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_sign_up"); else _explicitNullProperties?.Remove("disable_sign_up"); } }
         private bool? _explicitNullValueDisableSignUp = default!;
         /// <summary>The email verification method to use.- `link`: Sends a verification link via email- `otp`: Sends a one-time password (OTP) via email</summary>
