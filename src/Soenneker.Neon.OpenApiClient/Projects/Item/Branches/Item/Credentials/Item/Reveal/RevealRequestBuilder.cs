@@ -34,11 +34,12 @@ namespace Soenneker.Neon.OpenApiClient.Projects.Item.Branches.Item.Credentials.I
         {
         }
         /// <summary>
-        /// Returns the live `api_token` and `s3_secret_access_key` of an existingcredential, so a credential whose issuance response was lost can berecovered without minting a new one.This is a POST with an explicit `/reveal` verb so the secrets never ridea GET, where they would land in access logs, browser history and proxycaches. Revoked and expired credentials return 404, as does a`token_id` that does not belong to this project.A credential issued before secret retrieval was supported has norecoverable secret and returns 409 — rotate it to obtain one.**Note**: This endpoint is currently in Beta.
+        /// Returns the live `api_token` and `s3_secret_access_key` of an existingcredential, so a credential whose issuance response was lost can berecovered without minting a new one.This is a POST with an explicit `/reveal` verb so the secrets never ridea GET, where they would land in access logs, browser history and proxycaches. Revoked and expired credentials return 404, as does a`token_id` that does not belong to this project.A credential issued before secret retrieval was supported has norecoverable secret and returns 409 — rotate it to obtain one.A credential whose AI Gateway policy is managed by Neon can&apos;t berevealed and returns 403 with code `AIGW_CREDENTIAL_NEON_MANAGED`.**Note**: This endpoint is currently in Beta.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Neon.OpenApiClient.Models.CredentialSecret"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Soenneker.Neon.OpenApiClient.Models.GeneralError">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Neon.OpenApiClient.Models.GeneralError">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.Neon.OpenApiClient.Models.GeneralError">When receiving a 409 status code</exception>
         /// <exception cref="global::Soenneker.Neon.OpenApiClient.Models.GeneralError">When receiving a 4XX or 5XX status code</exception>
@@ -54,6 +55,7 @@ namespace Soenneker.Neon.OpenApiClient.Projects.Item.Branches.Item.Credentials.I
             var requestInfo = ToPostRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "403", global::Soenneker.Neon.OpenApiClient.Models.GeneralError.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Neon.OpenApiClient.Models.GeneralError.CreateFromDiscriminatorValue },
                 { "409", global::Soenneker.Neon.OpenApiClient.Models.GeneralError.CreateFromDiscriminatorValue },
                 { "XXX", global::Soenneker.Neon.OpenApiClient.Models.GeneralError.CreateFromDiscriminatorValue },
@@ -61,7 +63,7 @@ namespace Soenneker.Neon.OpenApiClient.Projects.Item.Branches.Item.Credentials.I
             return await RequestAdapter.SendAsync<global::Soenneker.Neon.OpenApiClient.Models.CredentialSecret>(requestInfo, global::Soenneker.Neon.OpenApiClient.Models.CredentialSecret.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the live `api_token` and `s3_secret_access_key` of an existingcredential, so a credential whose issuance response was lost can berecovered without minting a new one.This is a POST with an explicit `/reveal` verb so the secrets never ridea GET, where they would land in access logs, browser history and proxycaches. Revoked and expired credentials return 404, as does a`token_id` that does not belong to this project.A credential issued before secret retrieval was supported has norecoverable secret and returns 409 — rotate it to obtain one.**Note**: This endpoint is currently in Beta.
+        /// Returns the live `api_token` and `s3_secret_access_key` of an existingcredential, so a credential whose issuance response was lost can berecovered without minting a new one.This is a POST with an explicit `/reveal` verb so the secrets never ridea GET, where they would land in access logs, browser history and proxycaches. Revoked and expired credentials return 404, as does a`token_id` that does not belong to this project.A credential issued before secret retrieval was supported has norecoverable secret and returns 409 — rotate it to obtain one.A credential whose AI Gateway policy is managed by Neon can&apos;t berevealed and returns 403 with code `AIGW_CREDENTIAL_NEON_MANAGED`.**Note**: This endpoint is currently in Beta.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

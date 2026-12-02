@@ -60,7 +60,7 @@ namespace Soenneker.Neon.OpenApiClient.Projects.Item.Branches.Item.Auth.Webhooks
         /// Updates the webhook configuration for the specified branch&apos;s Neon Auth integration.Webhooks notify an external endpoint when auth events occur, such as user creation or sign-in.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Neon.OpenApiClient.Models.NeonAuthWebhookConfig"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Webhook configuration for Neon Auth. Each delivery is an HTTPS POST carrying the headers`Neon-Better-Auth-Signature`, `Neon-Better-Auth-Signature-Kid`, `Neon-Better-Auth-Timestamp`,`Neon-Better-Auth-Event-Type`, `Neon-Better-Auth-Event-Id` and `Neon-Better-Auth-Delivery-Attempt`.The `X-Neon-*` headers (`X-Neon-Signature`, `X-Neon-Signature-Kid`, and so on) carry identical values and are deprecated.The signature is an Ed25519 (`EdDSA`) detached JWS (`&lt;header&gt;..&lt;signature&gt;`) over `&lt;timestamp&gt;.&lt;base64url(body)&gt;`,where `&lt;timestamp&gt;` is the `Neon-Better-Auth-Timestamp` value (Unix milliseconds) and `body` is the raw request body.Verify it with the key whose `kid` matches `Neon-Better-Auth-Signature-Kid` from `&lt;auth base URL&gt;/.well-known/jwks.json`.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Neon.OpenApiClient.Models.GeneralError">When receiving a 4XX or 5XX status code</exception>
@@ -104,7 +104,7 @@ namespace Soenneker.Neon.OpenApiClient.Projects.Item.Branches.Item.Auth.Webhooks
         /// Updates the webhook configuration for the specified branch&apos;s Neon Auth integration.Webhooks notify an external endpoint when auth events occur, such as user creation or sign-in.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Webhook configuration for Neon Auth. Each delivery is an HTTPS POST carrying the headers`Neon-Better-Auth-Signature`, `Neon-Better-Auth-Signature-Kid`, `Neon-Better-Auth-Timestamp`,`Neon-Better-Auth-Event-Type`, `Neon-Better-Auth-Event-Id` and `Neon-Better-Auth-Delivery-Attempt`.The `X-Neon-*` headers (`X-Neon-Signature`, `X-Neon-Signature-Kid`, and so on) carry identical values and are deprecated.The signature is an Ed25519 (`EdDSA`) detached JWS (`&lt;header&gt;..&lt;signature&gt;`) over `&lt;timestamp&gt;.&lt;base64url(body)&gt;`,where `&lt;timestamp&gt;` is the `Neon-Better-Auth-Timestamp` value (Unix milliseconds) and `body` is the raw request body.Verify it with the key whose `kid` matches `Neon-Better-Auth-Signature-Kid` from `&lt;auth base URL&gt;/.well-known/jwks.json`.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Soenneker.Neon.OpenApiClient.Models
 {
+    /// <summary>
+    /// Webhook configuration for Neon Auth. Each delivery is an HTTPS POST carrying the headers`Neon-Better-Auth-Signature`, `Neon-Better-Auth-Signature-Kid`, `Neon-Better-Auth-Timestamp`,`Neon-Better-Auth-Event-Type`, `Neon-Better-Auth-Event-Id` and `Neon-Better-Auth-Delivery-Attempt`.The `X-Neon-*` headers (`X-Neon-Signature`, `X-Neon-Signature-Kid`, and so on) carry identical values and are deprecated.The signature is an Ed25519 (`EdDSA`) detached JWS (`&lt;header&gt;..&lt;signature&gt;`) over `&lt;timestamp&gt;.&lt;base64url(body)&gt;`,where `&lt;timestamp&gt;` is the `Neon-Better-Auth-Timestamp` value (Unix milliseconds) and `body` is the raw request body.Verify it with the key whose `kid` matches `Neon-Better-Auth-Signature-Kid` from `&lt;auth base URL&gt;/.well-known/jwks.json`.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class NeonAuthWebhookConfig : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -32,7 +33,7 @@ namespace Soenneker.Neon.OpenApiClient.Models
         /// <summary>Whether the webhook is active.</summary>
         public bool? Enabled { get => _explicitNullValueEnabled; set { _explicitNullValueEnabled = value; AdditionalData?.Remove("enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enabled"); else _explicitNullProperties?.Remove("enabled"); } }
         private bool? _explicitNullValueEnabled = default!;
-        /// <summary>Event types that trigger this webhook. Covers user lifecycle, email/OTP delivery, organization invitations, and phone verification events; see the enum for exact values.</summary>
+        /// <summary>Event types that trigger this webhook. Covers user lifecycle, email/OTP delivery, organization invitations, and phone verification events; see the enum for exact values.`send.otp` fires whenever an email OTP is sent and, when the phone number plugin is enabled, whenever a phone OTP is sent (`delivery_preference: &quot;sms&quot;`).It also fires for a first-time email OTP sign-in where no user exists yet: the payload&apos;s `user` then contains only `email` (lowercased)and `event_data.user_exists` is `false`. For an existing user, `user` carries the full user object and `user_exists` is `true`.A failed `send.otp` delivery for an email OTP is logged and the sign-in request still returns 200, so the response does not reveal whether an account exists.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Neon.OpenApiClient.Models.NeonAuthWebhookConfigEnabledEventsItem?>? EnabledEvents { get => _explicitNullValueEnabledEvents; set { _explicitNullValueEnabledEvents = value; AdditionalData?.Remove("enabled_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enabled_events"); else _explicitNullProperties?.Remove("enabled_events"); } }
@@ -45,7 +46,7 @@ namespace Soenneker.Neon.OpenApiClient.Models
         /// <summary>Maximum time, in seconds, to wait for a response from the webhook endpoint.</summary>
         public int? TimeoutSeconds { get => _explicitNullValueTimeoutSeconds; set { _explicitNullValueTimeoutSeconds = value; AdditionalData?.Remove("timeout_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("timeout_seconds"); else _explicitNullProperties?.Remove("timeout_seconds"); } }
         private int? _explicitNullValueTimeoutSeconds = default!;
-        /// <summary>Destination URL that receives webhook event payloads.</summary>
+        /// <summary>Destination URL that receives webhook event payloads. Must use `https://` and a public hostname:`localhost`, IP-address literals, hostnames that resolve to private or link-local addresses,URLs with embedded credentials, and Neon-hosted domains are rejected.The one exception under the Neon domains is a Neon Functions invocation URL(`https://br-&lt;branch_id&gt;-&lt;slug&gt;.compute.c-&lt;N&gt;.&lt;region&gt;.aws.neon.tech/...`), which is accepted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? WebhookUrl { get => _explicitNullValueWebhookUrl; set { _explicitNullValueWebhookUrl = value; AdditionalData?.Remove("webhook_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("webhook_url"); else _explicitNullProperties?.Remove("webhook_url"); } }

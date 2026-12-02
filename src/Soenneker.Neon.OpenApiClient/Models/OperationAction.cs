@@ -151,5 +151,9 @@ namespace Soenneker.Neon.OpenApiClient.Models
         #pragma warning disable CS1591
         EpcSync,
         #pragma warning restore CS1591
+        [EnumMember(Value = "epc_endpoint_intent")]
+        #pragma warning disable CS1591
+        EpcEndpointIntent,
+        #pragma warning restore CS1591
     }
 }
