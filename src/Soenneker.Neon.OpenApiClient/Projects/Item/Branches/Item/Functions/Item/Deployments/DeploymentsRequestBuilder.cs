@@ -34,7 +34,7 @@ namespace Soenneker.Neon.OpenApiClient.Projects.Item.Branches.Item.Functions.Ite
         {
         }
         /// <summary>
-        /// Creates a deployment for the function. Supply any subset of zip,environment, and runtime; omitted fields inherit thefunction&apos;s latest version. At least one field must be supplied. Thefirst deployment of a function must include zip. The newest deploymentbecomes active.**Note**: This endpoint is currently in Beta.
+        /// Creates a deployment for the function. Supply any subset of zip,environment, config, and runtime; omitted fields inherit thefunction&apos;s latest successful deployment. A deployment whose buildfailed is never inherited from, so resend its changes with the nextdeployment. At least one field must be supplied. The first deploymentof a function must include zip. The newest deployment becomes active.Environment variables are classified per name as either a **secret**(write-only; set through `environment`) or **config** (readable; setthrough `config`). A name is in exactly one class. A secret can never bereclassified as config (`409`); a config variable can be made a secret bysetting it through `environment`.**Note**: This endpoint is currently in Beta.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Neon.OpenApiClient.Models.NeonFunctionDeploymentResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -59,7 +59,7 @@ namespace Soenneker.Neon.OpenApiClient.Projects.Item.Branches.Item.Functions.Ite
             return await RequestAdapter.SendAsync<global::Soenneker.Neon.OpenApiClient.Models.NeonFunctionDeploymentResponse>(requestInfo, global::Soenneker.Neon.OpenApiClient.Models.NeonFunctionDeploymentResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a deployment for the function. Supply any subset of zip,environment, and runtime; omitted fields inherit thefunction&apos;s latest version. At least one field must be supplied. Thefirst deployment of a function must include zip. The newest deploymentbecomes active.**Note**: This endpoint is currently in Beta.
+        /// Creates a deployment for the function. Supply any subset of zip,environment, config, and runtime; omitted fields inherit thefunction&apos;s latest successful deployment. A deployment whose buildfailed is never inherited from, so resend its changes with the nextdeployment. At least one field must be supplied. The first deploymentof a function must include zip. The newest deployment becomes active.Environment variables are classified per name as either a **secret**(write-only; set through `environment`) or **config** (readable; setthrough `config`). A name is in exactly one class. A secret can never bereclassified as config (`409`); a config variable can be made a secret bysetting it through `environment`.**Note**: This endpoint is currently in Beta.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

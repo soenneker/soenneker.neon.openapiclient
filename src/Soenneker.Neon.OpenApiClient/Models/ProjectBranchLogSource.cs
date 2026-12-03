@@ -23,5 +23,9 @@ namespace Soenneker.Neon.OpenApiClient.Models
         #pragma warning disable CS1591
         NeonAuth,
         #pragma warning restore CS1591
+        [EnumMember(Value = "ai_gateway")]
+        #pragma warning disable CS1591
+        AiGateway,
+        #pragma warning restore CS1591
     }
 }
