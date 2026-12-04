@@ -19,6 +19,8 @@ namespace Soenneker.Neon.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("branches") is null) { _explicitNullValueBranches = default!; _explicitNullProperties?.Remove("branches"); }
             else if (parseNode.GetChildNode("branches") is { } nullNodeBranches && nullNodeBranches.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Branches = null;
+            if (parseNode.GetChildNode("degraded_sources") is null) { _explicitNullValueDegradedSources = default!; _explicitNullProperties?.Remove("degraded_sources"); }
+            else if (parseNode.GetChildNode("degraded_sources") is { } nullNodeDegradedSources && nullNodeDegradedSources.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DegradedSources = null;
             if (parseNode.GetChildNode("pagination") is null) { _explicitNullValuePagination = default!; _explicitNullProperties?.Remove("pagination"); }
             else if (parseNode.GetChildNode("pagination") is { } nullNodePagination && nullNodePagination.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Pagination = null;
         }
@@ -34,6 +36,16 @@ namespace Soenneker.Neon.OpenApiClient.Models
 #else
         public List<global::Soenneker.Neon.OpenApiClient.Models.ConsumptionHistoryPerBranchV2> Branches { get => _explicitNullValueBranches; set { _explicitNullValueBranches = value; AdditionalData?.Remove("branches"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("branches"); else _explicitNullProperties?.Remove("branches"); } }
         private List<global::Soenneker.Neon.OpenApiClient.Models.ConsumptionHistoryPerBranchV2> _explicitNullValueBranches = default!;
+#endif
+        /// <summary>Sources whose data is missing from this response because their read failed or theirfeature flag could not be evaluated. Only `ai_gateway` is reported today; failures ofother sources are not listed here. When a source is listed, the absence of its metricsmeans the read failed, not that there was no usage, so retry the request before treatingthe usage as zero.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Neon.OpenApiClient.Models.AiGatewayItem?>? DegradedSources { get => _explicitNullValueDegradedSources; set { _explicitNullValueDegradedSources = value; AdditionalData?.Remove("degraded_sources"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("degraded_sources"); else _explicitNullProperties?.Remove("degraded_sources"); } }
+        private List<global::Soenneker.Neon.OpenApiClient.Models.AiGatewayItem?>? _explicitNullValueDegradedSources = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Neon.OpenApiClient.Models.AiGatewayItem?> DegradedSources { get => _explicitNullValueDegradedSources; set { _explicitNullValueDegradedSources = value; AdditionalData?.Remove("degraded_sources"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("degraded_sources"); else _explicitNullProperties?.Remove("degraded_sources"); } }
+        private List<global::Soenneker.Neon.OpenApiClient.Models.AiGatewayItem?> _explicitNullValueDegradedSources = default!;
 #endif
         /// <summary>Cursor-based pagination. The `cursor` value reflects the endpoint&apos;s sort field (for example, an ID or timestamp), so pass it back unchanged.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -71,6 +83,7 @@ namespace Soenneker.Neon.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "branches", n => { Branches = n.GetCollectionOfObjectValues<global::Soenneker.Neon.OpenApiClient.Models.ConsumptionHistoryPerBranchV2>(global::Soenneker.Neon.OpenApiClient.Models.ConsumptionHistoryPerBranchV2.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "degraded_sources", n => { DegradedSources = n.GetCollectionOfEnumValues<global::Soenneker.Neon.OpenApiClient.Models.AiGatewayItem>()?.AsList(); } },
                 { "pagination", n => { Pagination = n.GetObjectValue<global::Soenneker.Neon.OpenApiClient.Models.Pagination>(global::Soenneker.Neon.OpenApiClient.Models.Pagination.CreateFromDiscriminatorValue); } },
             };
         }
@@ -82,6 +95,7 @@ namespace Soenneker.Neon.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.Neon.OpenApiClient.Models.ConsumptionHistoryPerBranchV2>("branches", Branches);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.Neon.OpenApiClient.Models.AiGatewayItem>("degraded_sources", DegradedSources);
             writer.WriteObjectValue<global::Soenneker.Neon.OpenApiClient.Models.Pagination>("pagination", Pagination);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
