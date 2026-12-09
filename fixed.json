@@ -7325,6 +7325,14 @@
                 "type": "string"
               }
             }
+          },
+          {
+            "name": "group_by",
+            "in": "query",
+            "description": "Optional. \u0060model\u0060 returns each AI Gateway metric once per model, with the model name in\neach metric value\u0027s \u0060model\u0060 field. Every requested metric must be an \u0060ai_gateway_*\u0060\nmetric, and summing a metric over its models gives the ungrouped value. Omit it for\nthe default response, which has no \u0060model\u0060 field. Only available to organizations\nthat have it enabled. An account without an organization, or an organization\nwithout it, gets a 400 with the message \u0022group_by is not available\u0022 when the\nrequest would read AI Gateway metrics; a request with nothing to read returns an\nempty 200.\n",
+            "schema": {
+              "$ref": "#/components/schemas/ConsumptionHistoryGroupBy"
+            }
           }
         ],
         "responses": {
@@ -7490,6 +7498,14 @@
               "items": {
                 "type": "string"
               }
+            }
+          },
+          {
+            "name": "group_by",
+            "in": "query",
+            "description": "Optional. \u0060model\u0060 returns each AI Gateway metric once per model, with the model name in\neach metric value\u0027s \u0060model\u0060 field. Every requested metric must be an \u0060ai_gateway_*\u0060\nmetric, and summing a metric over its models gives the ungrouped value. Omit it for\nthe default response, which has no \u0060model\u0060 field. Only available to organizations\nthat have it enabled. An account without an organization, or an organization\nwithout it, gets a 400 with the message \u0022group_by is not available\u0022 when the\nrequest would read AI Gateway metrics; a request with nothing to read returns an\nempty 200.\n",
+            "schema": {
+              "$ref": "#/components/schemas/ConsumptionHistoryGroupBy"
             }
           }
         ],
@@ -13018,6 +13034,10 @@
           "value": {
             "type": "integer",
             "description": "Measured quantity for the metric named by \u0060metric_name\u0060."
+          },
+          "model": {
+            "type": "string",
+            "description": "AI Gateway model the value belongs to, as the model\u0027s short id listed by\n\u0060/v1/models\u0060 (for example \u0060claude-opus-4-8\u0060). Present only when the request sets\n\u0060group_by=model\u0060. Usage that has no model name is reported as \u0060unknown\u0060.\n"
           }
         }
       },
@@ -13043,6 +13063,23 @@
             {
               "value": "monthly",
               "name": "Monthly"
+            }
+          ]
+        }
+      },
+      "ConsumptionHistoryGroupBy": {
+        "enum": [
+          "model"
+        ],
+        "type": "string",
+        "description": "Dimension to split AI Gateway metrics by. \u0060model\u0060 returns one value per model.\nOnly available to organizations that have it enabled.\n",
+        "x-ms-enum": {
+          "name": "ConsumptionHistoryGroupBy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "model",
+              "name": "Model"
             }
           ]
         }

@@ -22,7 +22,7 @@ namespace Soenneker.Neon.OpenApiClient.Consumption_history.V2.Branches
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public BranchesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/consumption_history/v2/branches?from={from}&granularity={granularity}&org_id={org_id}&to={to}{&branch_ids*,cursor*,limit*,metrics*,project_ids*}", pathParameters)
+        public BranchesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/consumption_history/v2/branches?from={from}&granularity={granularity}&org_id={org_id}&to={to}{&branch_ids*,cursor*,group_by*,limit*,metrics*,project_ids*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Neon.OpenApiClient.Consumption_history.V2.Branches
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public BranchesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/consumption_history/v2/branches?from={from}&granularity={granularity}&org_id={org_id}&to={to}{&branch_ids*,cursor*,limit*,metrics*,project_ids*}", rawUrl)
+        public BranchesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/consumption_history/v2/branches?from={from}&granularity={granularity}&org_id={org_id}&to={to}{&branch_ids*,cursor*,group_by*,limit*,metrics*,project_ids*}", rawUrl)
         {
         }
         /// <summary>
@@ -124,6 +124,9 @@ namespace Soenneker.Neon.OpenApiClient.Consumption_history.V2.Branches
             /// <summary>Specify the granularity of consumption metrics.Hourly, daily, and monthly metrics are available for the last 168 hours, 60 days,and 1 year, respectively.</summary>
             [QueryParameter("granularity")]
             public global::Soenneker.Neon.OpenApiClient.Models.ConsumptionHistoryGranularity? Granularity { get; set; }
+            /// <summary>Optional. `model` returns each AI Gateway metric once per model, with the model name ineach metric value&apos;s `model` field. Every requested metric must be an `ai_gateway_*`metric, and summing a metric over its models gives the ungrouped value. Omit it forthe default response, which has no `model` field. Only available to organizationsthat have it enabled. An account without an organization, or an organizationwithout it, gets a 400 with the message &quot;group_by is not available&quot; when therequest would read AI Gateway metrics; a request with nothing to read returns anempty 200.</summary>
+            [QueryParameter("group_by")]
+            public global::Soenneker.Neon.OpenApiClient.Models.ConsumptionHistoryGroupBy? GroupBy { get; set; }
             /// <summary>Maximum number of branches per page. Allowed range: 1 to 1000. Default: 100.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
