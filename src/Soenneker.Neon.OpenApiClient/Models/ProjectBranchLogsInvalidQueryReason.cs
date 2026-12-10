@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Neon.OpenApiClient.Models
 {
-    /// <summary>Machine-readable reason why the request was rejected:- `time_range_too_large`: the requested window spans more than seven days.- `invalid_time_range`: `end_time` is not after `start_time`.- `conflicting_time_range`: both `since` and `start_time` were supplied.- `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a  different query.- `unknown_field`: the requested `field_name` is not one of the fields the log fields  endpoint reports for this branch.- `invalid_logql`: the supplied `logql` expression does not parse, or uses a  construct this endpoint does not accept.- `conflicting_filters`: `logql` was supplied alongside one or more structured  filters. Use one or the other.</summary>
+    /// <summary>Machine-readable reason shared by the query and field-values endpoints.`invalid_cursor`, `invalid_logql`, `conflicting_filters`, and`response_too_large` apply only to the query endpoint.- `time_range_too_large`: the requested window spans more than seven days.- `invalid_time_range`: `end_time` is not after `start_time`.- `conflicting_time_range`: both `since` and `start_time` were supplied.- `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a  different query.- `unknown_field`: the requested `field_name` is not one of the fields the log fields  endpoint reports for this branch.- `invalid_logql`: the effective log query is malformed, uses an unsupported  construct, or exceeds 16,384 bytes after structured filters are compiled,  values are quoted, and source exclusions are applied. The size limit applies  to both raw `logql` and structured requests, including `body_contains`.- `conflicting_filters`: `logql` was supplied alongside one or more structured  filters. Use one or the other.- `response_too_large`: the first read used to construct the requested page  exceeds a read budget. This applies to every page request, including a  request with `cursor`. See the query response limits below.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ProjectBranchLogsInvalidQueryReason
     {
@@ -34,6 +34,10 @@ namespace Soenneker.Neon.OpenApiClient.Models
         [EnumMember(Value = "conflicting_filters")]
         #pragma warning disable CS1591
         ConflictingFilters,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "response_too_large")]
+        #pragma warning disable CS1591
+        ResponseTooLarge,
         #pragma warning restore CS1591
     }
 }

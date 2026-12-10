@@ -31,6 +31,8 @@ namespace Soenneker.Neon.OpenApiClient.Models
             else if (parseNode.GetChildNode("hipaa") is { } nullNodeHipaa && nullNodeHipaa.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Hipaa = null;
             if (parseNode.GetChildNode("maintenance_window") is null) { _explicitNullValueMaintenanceWindow = default!; _explicitNullProperties?.Remove("maintenance_window"); }
             else if (parseNode.GetChildNode("maintenance_window") is { } nullNodeMaintenanceWindow && nullNodeMaintenanceWindow.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaintenanceWindow = null;
+            if (parseNode.GetChildNode("postgres_telemetry_enabled") is null) { _explicitNullValuePostgresTelemetryEnabled = default!; _explicitNullProperties?.Remove("postgres_telemetry_enabled"); }
+            else if (parseNode.GetChildNode("postgres_telemetry_enabled") is { } nullNodePostgresTelemetryEnabled && nullNodePostgresTelemetryEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PostgresTelemetryEnabled = null;
             if (parseNode.GetChildNode("preload_libraries") is null) { _explicitNullValuePreloadLibraries = default!; _explicitNullProperties?.Remove("preload_libraries"); }
             else if (parseNode.GetChildNode("preload_libraries") is { } nullNodePreloadLibraries && nullNodePreloadLibraries.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreloadLibraries = null;
             if (parseNode.GetChildNode("quota") is null) { _explicitNullValueQuota = default!; _explicitNullProperties?.Remove("quota"); }
@@ -74,6 +76,9 @@ namespace Soenneker.Neon.OpenApiClient.Models
         public global::Soenneker.Neon.OpenApiClient.Models.MaintenanceWindow MaintenanceWindow { get => _explicitNullValueMaintenanceWindow; set { _explicitNullValueMaintenanceWindow = value; AdditionalData?.Remove("maintenance_window"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("maintenance_window"); else _explicitNullProperties?.Remove("maintenance_window"); } }
         private global::Soenneker.Neon.OpenApiClient.Models.MaintenanceWindow _explicitNullValueMaintenanceWindow = default!;
 #endif
+        /// <summary>Postgres telemetry preference for the project. Saving this preference in a project update restarts active computes, even when the value is unchanged.</summary>
+        public bool? PostgresTelemetryEnabled { get => _explicitNullValuePostgresTelemetryEnabled; set { _explicitNullValuePostgresTelemetryEnabled = value; AdditionalData?.Remove("postgres_telemetry_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("postgres_telemetry_enabled"); else _explicitNullProperties?.Remove("postgres_telemetry_enabled"); } }
+        private bool? _explicitNullValuePostgresTelemetryEnabled = default!;
         /// <summary>The shared libraries to preload into the project&apos;s compute instances.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -117,7 +122,7 @@ namespace Soenneker.Neon.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "allowed_ips", n => { AllowedIps = n.GetObjectValue<global::Soenneker.Neon.OpenApiClient.Models.AllowedIps>(global::Soenneker.Neon.OpenApiClient.Models.AllowedIps.CreateFromDiscriminatorValue); } },
                 { "audit_log_level", n => { var parsed = n.GetEnumValue<global::Soenneker.Neon.OpenApiClient.Models.ProjectAuditLogLevel>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAuditLogLevel = default; _explicitNullProperties?.Remove("audit_log_level"); AdditionalData["audit_log_level"] = unknown; } else { AuditLogLevel = parsed; AdditionalData.Remove("audit_log_level"); } } },
@@ -126,6 +131,7 @@ namespace Soenneker.Neon.OpenApiClient.Models
                 { "enable_logical_replication", n => { EnableLogicalReplication = n.GetBoolValue(); } },
                 { "hipaa", n => { Hipaa = n.GetBoolValue(); } },
                 { "maintenance_window", n => { MaintenanceWindow = n.GetObjectValue<global::Soenneker.Neon.OpenApiClient.Models.MaintenanceWindow>(global::Soenneker.Neon.OpenApiClient.Models.MaintenanceWindow.CreateFromDiscriminatorValue); } },
+                { "postgres_telemetry_enabled", n => { PostgresTelemetryEnabled = n.GetBoolValue(); } },
                 { "preload_libraries", n => { PreloadLibraries = n.GetObjectValue<global::Soenneker.Neon.OpenApiClient.Models.PreloadLibraries>(global::Soenneker.Neon.OpenApiClient.Models.PreloadLibraries.CreateFromDiscriminatorValue); } },
                 { "quota", n => { Quota = n.GetObjectValue<global::Soenneker.Neon.OpenApiClient.Models.ProjectQuota>(global::Soenneker.Neon.OpenApiClient.Models.ProjectQuota.CreateFromDiscriminatorValue); } },
             };
@@ -144,6 +150,7 @@ namespace Soenneker.Neon.OpenApiClient.Models
             writer.WriteBoolValue("enable_logical_replication", EnableLogicalReplication);
             writer.WriteBoolValue("hipaa", Hipaa);
             writer.WriteObjectValue<global::Soenneker.Neon.OpenApiClient.Models.MaintenanceWindow>("maintenance_window", MaintenanceWindow);
+            writer.WriteBoolValue("postgres_telemetry_enabled", PostgresTelemetryEnabled);
             writer.WriteObjectValue<global::Soenneker.Neon.OpenApiClient.Models.PreloadLibraries>("preload_libraries", PreloadLibraries);
             writer.WriteObjectValue<global::Soenneker.Neon.OpenApiClient.Models.ProjectQuota>("quota", Quota);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

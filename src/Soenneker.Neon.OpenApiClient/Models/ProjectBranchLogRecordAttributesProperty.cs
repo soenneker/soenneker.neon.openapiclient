@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Neon.OpenApiClient.Models
 {
     /// <summary>
-    /// Customer-defined OpenTelemetry log and resource attributes.
+    /// Original OpenTelemetry log and resource attributes when availablefrom the backend, preserving their keys and JSON types. Empty whenno attributes are available.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ProjectBranchLogRecordAttributesProperty : IAdditionalDataHolder, IParsable

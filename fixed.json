@@ -9253,7 +9253,7 @@
           "Logs"
         ],
         "summary": "Query branch logs",
-        "description": "Returns logs emitted by services running on the specified branch,\nordered by timestamp according to \u0060sort_order\u0060.\n\nAll supplied filters are combined with \u0060AND\u0060: a record is returned only\nwhen it matches every filter. \u0060minimum_severity\u0060 and \u0060severity_text\u0060 are\nindependent filters, so setting both requires a record to clear the\nseverity floor *and* match the exact severity text.\n\nSupply \u0060logql\u0060 instead of the structured filters to run a raw LogQL\nexpression. Combining it with any structured filter is rejected rather\nthan silently ignored; \u0060limit\u0060, \u0060sort_order\u0060, and the time window still\napply, because those bound the query rather than form part of the\nexpression.\n\n\u0060source=neon_auth\u0060 returns a 404 \u0060telemetry_not_enabled\u0060 response when\nNeon Auth logs are not enabled for this project.\n\n\u0060source=ai_gateway\u0060 returns a 404 \u0060telemetry_not_enabled\u0060 response when\nAI Gateway logs are not enabled for this project.\n\nGive the window either as \u0060since\u0060 \u2014 a duration ending at \u0060end_time\u0060, or\nat the current time when \u0060end_time\u0060 is omitted \u2014 or as an explicit\n\u0060start_time\u0060. Supplying both is rejected.\n\nA single response holds at most 1,000 records. When \u0060is_truncated\u0060 is\n\u0060true\u0060, pass the returned \u0060next_cursor\u0060 back as \u0060cursor\u0060 to fetch the\nnext page, repeating the time range and every filter unchanged.\n\nIf no time range is supplied, the query covers the previous hour. The\nmaximum supported time range is seven days. \u0060end_time\u0060 is exclusive.\n\n**Note**: This endpoint is currently in Private Beta.\n",
+        "description": "Returns logs emitted by services running on the specified branch,\nordered by timestamp according to \u0060sort_order\u0060.\n\nAll supplied filters are combined with \u0060AND\u0060: a record is returned only\nwhen it matches every filter. \u0060minimum_severity\u0060 and \u0060severity_text\u0060 are\nindependent filters, so setting both requires a record to clear the\nseverity floor *and* match the exact severity text.\n\nSupply \u0060logql\u0060 instead of the structured filters to run a raw LogQL\nexpression. Combining it with any structured filter is rejected rather\nthan silently ignored; \u0060limit\u0060, \u0060sort_order\u0060, and the time window still\napply, because those bound the query rather than form part of the\nexpression.\n\n\u0060source=neon_auth\u0060 returns a 404 \u0060telemetry_not_enabled\u0060 response when\nNeon Auth logs are not enabled for this project.\n\n\u0060source=ai_gateway\u0060 returns a 404 \u0060telemetry_not_enabled\u0060 response when\nAI Gateway logs are not enabled for this project.\n\nGive the window either as \u0060since\u0060 \u2014 a duration ending at \u0060end_time\u0060, or\nat the current time when \u0060end_time\u0060 is omitted \u2014 or as an explicit\n\u0060start_time\u0060. Supplying both is rejected.\n\nA response can exceed the requested \u0060limit\u0060 to keep a timestamp group\nwhole, up to a maximum of 2,000 records. When \u0060next_cursor\u0060 is present,\npass it back as \u0060cursor\u0060 to fetch the next page, repeating the time range\nand every filter unchanged. A truncated response can have no\n\u0060next_cursor\u0060 when a timestamp group exceeds 2,000 records or a read\nbudget. That cursor sequence then cannot resume the remaining group or\nlater records. A smaller page or time window cannot split records at\nthe same timestamp.\n\nIf no time range is supplied, the query covers the previous hour. The\nmaximum supported time range is seven days. \u0060end_time\u0060 is exclusive.\n\n**Note**: This endpoint is currently in Private Beta.\n",
         "operationId": "QueryProjectBranchLogs",
         "requestBody": {
           "content": {
@@ -12314,6 +12314,10 @@
       "ProjectSettingsData": {
         "type": "object",
         "properties": {
+          "postgres_telemetry_enabled": {
+            "type": "boolean",
+            "description": "Postgres telemetry preference for the project. Saving this preference in a project update restarts active computes, even when the value is unchanged."
+          },
           "quota": {
             "$ref": "#/components/schemas/ProjectQuota"
           },
@@ -17936,7 +17940,7 @@
             "maximum": 1000,
             "minimum": 1,
             "type": "integer",
-            "description": "Maximum number of log records to return per page.",
+            "description": "Requested maximum number of log records per page. A complete\ntimestamp group can cause a response to exceed this value, up to\na maximum of 2,000 records.\n",
             "default": 100
           },
           "cursor": {
@@ -17980,10 +17984,11 @@
           "logql": {
             "minLength": 1,
             "type": "string",
-            "description": "Escape hatch for selections the structured filters cannot express: a\nraw LogQL expression, evaluated against this branch\u0027s log stream.\n\nOnly stream selectors and line filters are accepted \u2014 no\naggregations and no parser stages. Supplying this alongside any\nstructured filter is rejected with \u0060conflicting_filters\u0060 rather than\nsilently ignoring one of them. \u0060limit\u0060, \u0060sort_order\u0060, and the time\nwindow still apply.\n\nThis field passes the underlying query language through to the\ncaller, so unlike the rest of this contract it may change as that\nbackend changes. Prefer the structured filters where they suffice.\n",
+            "description": "Escape hatch for selections the structured filters cannot express: a\nraw LogQL expression, evaluated against this branch\u0027s log stream.\n\nSupported forms include one stream selector with \u0060=\u0060, \u0060!=\u0060, \u0060=~\u0060,\nand \u0060!~\u0060 matchers, followed by optional line filters using \u0060|=\u0060,\n\u0060!=\u0060, \u0060|~\u0060, and \u0060!~\u0060. Matcher and filter values must be quoted strings.\nFor example, \u0060{service_name=\u0022postgres\u0022} |= \u0022ERROR\u0022\u0060 selects matching\nlog lines containing \u0060ERROR\u0060. Parser stages such as \u0060| json\u0060 and\n\u0060| logfmt\u0060, aggregations, formatting stages such as \u0060label_format\u0060,\n\u0060unwrap\u0060, binary expressions, and multiple stream selectors are not\nsupported. Unsupported expressions return \u0060invalid_logql\u0060.\n\nSupplying this alongside any structured filter is rejected with\n\u0060conflicting_filters\u0060. \u0060limit\u0060, \u0060sort_order\u0060, and the time window\nstill apply. The supported query-language subset may evolve;\nprefer structured filters where they suffice.\n",
             "example": "{entity_type=\u0022function\u0022} |~ \u0022(?i)timeout\u0022"
           }
         },
+        "description": "The effective LogQL expression must fit within 16,384 bytes after\nstructured filters are compiled, values are quoted, and source exclusions\nare applied. This applies to raw \u0060logql\u0060 and all structured filters,\nincluding \u0060body_contains\u0060; larger queries return \u0060invalid_logql\u0060.\n",
         "x-sensitive": [
           "body_contains",
           "logql",
@@ -18027,7 +18032,7 @@
             "maximum": 24,
             "minimum": 0,
             "type": "integer",
-            "description": "The numeric OpenTelemetry severity."
+            "description": "The numeric OpenTelemetry severity, when valid and available from the backend."
           },
           "severity_text": {
             "type": "string",
@@ -18061,13 +18066,14 @@
           },
           "next_cursor": {
             "type": "string",
-            "description": "Pagination cursor to pass as \u0060cursor\u0060 on the next request. Empty\nwhen the response is not truncated.\n"
+            "description": "Pagination cursor to pass as \u0060cursor\u0060 on the next request when safe\ncontinuation is possible. It can be absent even when \u0060is_truncated\u0060\nis true, including when a timestamp group exceeds a read budget.\nWithout a cursor, that query cannot resume the remaining group.\n"
           },
           "is_truncated": {
             "type": "boolean",
-            "description": "True when more records matched than were returned."
+            "description": "True when more records may remain; a continuation request can be\nempty. This does not guarantee resumability: \u0060next_cursor\u0060 can be\nabsent when a timestamp group cannot fit within a read budget.\n"
           }
         },
+        "description": "A response contains at most 2,000 records. Each read used to construct\na page has a 10 MiB encoded-response limit and a 1 MiB aggregate limit\non serialized original attributes, including records fetched to determine\nthe page boundary and cursor.\n\nEvery page request, including a request with \u0060cursor\u0060, starts by reading\nrecords for that page. If this first read exceeds a budget, the request\nreturns HTTP 400 with \u0060response_too_large\u0060. If that read fits but a later\nread to complete its timestamp group exceeds a budget, the request\nreturns HTTP 200 with the fitting records, \u0060is_truncated=true\u0060, and no\n\u0060next_cursor\u0060. A group with more than 2,000 records, or one cut short by\na scan limit, can also produce this terminal truncated response. Without\na cursor, the same sequence cannot resume the remaining group or later\nrecords in the requested window.\n\nA record whose original attributes exceed 1 MiB cannot be returned. Such\na record is not skipped, and valid attributes are not omitted or trimmed\nto make it fit. Smaller page limits can reduce aggregate overflow, but\ncannot make one oversized record or a whole over-budget timestamp group\nfit. Smaller time windows cannot split identical timestamps. More\nselective filters can help only when records have distinguishing fields.\n",
         "x-sensitive": [
           "logs",
           "next_cursor"
@@ -19016,7 +19022,7 @@
             "format": "binary"
           },
           "runtime": {
-            "$ref": "#/components/schemas/Nodejs24Runtime"
+            "$ref": "#/components/schemas/FunctionDeployRequestRuntime"
           },
           "environment": {
             "type": "string",
@@ -20018,6 +20024,13 @@
             "items": {
               "$ref": "#/components/schemas/Operation"
             }
+          },
+          "failed_restart_endpoint_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "IDs of compute endpoints whose restarts could not be scheduled."
           }
         }
       },
@@ -20498,7 +20511,7 @@
       },
       "ProjectBranchLogRecordAttributesProperty": {
         "type": "object",
-        "description": "Customer-defined OpenTelemetry log and resource attributes."
+        "description": "Original OpenTelemetry log and resource attributes when available\nfrom the backend, preserving their keys and JSON types. Empty when\nno attributes are available.\n"
       },
       "PresignResponseHeadersProperty": {
         "type": "object",
@@ -20951,10 +20964,11 @@
           "invalid_cursor",
           "unknown_field",
           "invalid_logql",
-          "conflicting_filters"
+          "conflicting_filters",
+          "response_too_large"
         ],
         "type": "string",
-        "description": "Machine-readable reason why the request was rejected:\n- \u0060time_range_too_large\u0060: the requested window spans more than seven days.\n- \u0060invalid_time_range\u0060: \u0060end_time\u0060 is not after \u0060start_time\u0060.\n- \u0060conflicting_time_range\u0060: both \u0060since\u0060 and \u0060start_time\u0060 were supplied.\n- \u0060invalid_cursor\u0060: the supplied \u0060cursor\u0060 is malformed, expired, or was issued for a\n  different query.\n- \u0060unknown_field\u0060: the requested \u0060field_name\u0060 is not one of the fields the log fields\n  endpoint reports for this branch.\n- \u0060invalid_logql\u0060: the supplied \u0060logql\u0060 expression does not parse, or uses a\n  construct this endpoint does not accept.\n- \u0060conflicting_filters\u0060: \u0060logql\u0060 was supplied alongside one or more structured\n  filters. Use one or the other.\n",
+        "description": "Machine-readable reason shared by the query and field-values endpoints.\n\u0060invalid_cursor\u0060, \u0060invalid_logql\u0060, \u0060conflicting_filters\u0060, and\n\u0060response_too_large\u0060 apply only to the query endpoint.\n- \u0060time_range_too_large\u0060: the requested window spans more than seven days.\n- \u0060invalid_time_range\u0060: \u0060end_time\u0060 is not after \u0060start_time\u0060.\n- \u0060conflicting_time_range\u0060: both \u0060since\u0060 and \u0060start_time\u0060 were supplied.\n- \u0060invalid_cursor\u0060: the supplied \u0060cursor\u0060 is malformed, expired, or was issued for a\n  different query.\n- \u0060unknown_field\u0060: the requested \u0060field_name\u0060 is not one of the fields the log fields\n  endpoint reports for this branch.\n- \u0060invalid_logql\u0060: the effective log query is malformed, uses an unsupported\n  construct, or exceeds 16,384 bytes after structured filters are compiled,\n  values are quoted, and source exclusions are applied. The size limit applies\n  to both raw \u0060logql\u0060 and structured requests, including \u0060body_contains\u0060.\n- \u0060conflicting_filters\u0060: \u0060logql\u0060 was supplied alongside one or more structured\n  filters. Use one or the other.\n- \u0060response_too_large\u0060: the first read used to construct the requested page\n  exceeds a read budget. This applies to every page request, including a\n  request with \u0060cursor\u0060. See the query response limits below.\n",
         "x-ms-enum": {
           "name": "ProjectBranchLogsInvalidQueryReason",
           "modelAsString": false,
@@ -20986,6 +21000,10 @@
             {
               "value": "conflicting_filters",
               "name": "ConflictingFilters"
+            },
+            {
+              "value": "response_too_large",
+              "name": "ResponseTooLarge"
             }
           ]
         }
@@ -21139,18 +21157,24 @@
           ]
         }
       },
-      "Nodejs24Runtime": {
+      "FunctionDeployRequestRuntime": {
         "enum": [
-          "nodejs24"
+          "nodejs24",
+          "python314"
         ],
         "type": "string",
+        "description": "The function\u0027s runtime. Without it, a new function runs on\n\u0060nodejs24\u0060 and an existing one keeps its runtime; a function\u0027s\nruntime never changes, so naming a different one is refused.\n\u0060python314\u0060 runs a Python ASGI app from a bundle the Neon CLI\nbuilds. It is available only to accounts it is enabled for;\nothers get HTTP 403.\n",
         "x-ms-enum": {
-          "name": "Nodejs24Runtime",
+          "name": "FunctionDeployRequestRuntime",
           "modelAsString": false,
           "values": [
             {
               "value": "nodejs24",
               "name": "Nodejs24"
+            },
+            {
+              "value": "python314",
+              "name": "Python314"
             }
           ]
         }
@@ -22883,7 +22907,7 @@
     },
     "ProjectBranchLogRecordAttributes": {
       "type": "object",
-      "description": "Customer-defined OpenTelemetry log and resource attributes."
+      "description": "Original OpenTelemetry log and resource attributes when available\nfrom the backend, preserving their keys and JSON types. Empty when\nno attributes are available.\n"
     },
     "PresignResponseHeaders": {
       "type": "object",

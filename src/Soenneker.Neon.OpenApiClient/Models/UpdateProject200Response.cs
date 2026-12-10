@@ -17,6 +17,8 @@ namespace Soenneker.Neon.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("failed_restart_endpoint_ids") is null) { _explicitNullValueFailedRestartEndpointIds = default!; _explicitNullProperties?.Remove("failed_restart_endpoint_ids"); }
+            else if (parseNode.GetChildNode("failed_restart_endpoint_ids") is { } nullNodeFailedRestartEndpointIds && nullNodeFailedRestartEndpointIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FailedRestartEndpointIds = null;
             if (parseNode.GetChildNode("operations") is null) { _explicitNullValueOperations = default!; _explicitNullProperties?.Remove("operations"); }
             else if (parseNode.GetChildNode("operations") is { } nullNodeOperations && nullNodeOperations.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Operations = null;
             if (parseNode.GetChildNode("project") is null) { _explicitNullValueProject = default!; _explicitNullProperties?.Remove("project"); }
@@ -25,6 +27,16 @@ namespace Soenneker.Neon.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>IDs of compute endpoints whose restarts could not be scheduled.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? FailedRestartEndpointIds { get => _explicitNullValueFailedRestartEndpointIds; set { _explicitNullValueFailedRestartEndpointIds = value; AdditionalData?.Remove("failed_restart_endpoint_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("failed_restart_endpoint_ids"); else _explicitNullProperties?.Remove("failed_restart_endpoint_ids"); } }
+        private List<string>? _explicitNullValueFailedRestartEndpointIds = default!;
+#nullable restore
+#else
+        public List<string> FailedRestartEndpointIds { get => _explicitNullValueFailedRestartEndpointIds; set { _explicitNullValueFailedRestartEndpointIds = value; AdditionalData?.Remove("failed_restart_endpoint_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("failed_restart_endpoint_ids"); else _explicitNullProperties?.Remove("failed_restart_endpoint_ids"); } }
+        private List<string> _explicitNullValueFailedRestartEndpointIds = default!;
+#endif
         /// <summary>The operations property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -70,6 +82,7 @@ namespace Soenneker.Neon.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "failed_restart_endpoint_ids", n => { FailedRestartEndpointIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "operations", n => { Operations = n.GetCollectionOfObjectValues<global::Soenneker.Neon.OpenApiClient.Models.Operation>(global::Soenneker.Neon.OpenApiClient.Models.Operation.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "project", n => { Project = n.GetObjectValue<global::Soenneker.Neon.OpenApiClient.Models.Project>(global::Soenneker.Neon.OpenApiClient.Models.Project.CreateFromDiscriminatorValue); } },
             };
@@ -81,6 +94,7 @@ namespace Soenneker.Neon.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfPrimitiveValues<string>("failed_restart_endpoint_ids", FailedRestartEndpointIds);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Neon.OpenApiClient.Models.Operation>("operations", Operations);
             writer.WriteObjectValue<global::Soenneker.Neon.OpenApiClient.Models.Project>("project", Project);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

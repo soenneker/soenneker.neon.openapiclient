@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Soenneker.Neon.OpenApiClient.Models
 {
+    /// <summary>
+    /// A response contains at most 2,000 records. Each read used to constructa page has a 10 MiB encoded-response limit and a 1 MiB aggregate limiton serialized original attributes, including records fetched to determinethe page boundary and cursor.Every page request, including a request with `cursor`, starts by readingrecords for that page. If this first read exceeds a budget, the requestreturns HTTP 400 with `response_too_large`. If that read fits but a laterread to complete its timestamp group exceeds a budget, the requestreturns HTTP 200 with the fitting records, `is_truncated=true`, and no`next_cursor`. A group with more than 2,000 records, or one cut short bya scan limit, can also produce this terminal truncated response. Withouta cursor, the same sequence cannot resume the remaining group or laterrecords in the requested window.A record whose original attributes exceed 1 MiB cannot be returned. Sucha record is not skipped, and valid attributes are not omitted or trimmedto make it fit. Smaller page limits can reduce aggregate overflow, butcannot make one oversized record or a whole over-budget timestamp groupfit. Smaller time windows cannot split identical timestamps. Moreselective filters can help only when records have distinguishing fields.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ProjectBranchLogsQueryResponse : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -27,7 +28,7 @@ namespace Soenneker.Neon.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>True when more records matched than were returned.</summary>
+        /// <summary>True when more records may remain; a continuation request can beempty. This does not guarantee resumability: `next_cursor` can beabsent when a timestamp group cannot fit within a read budget.</summary>
         public bool? IsTruncated { get => _explicitNullValueIsTruncated; set { _explicitNullValueIsTruncated = value; AdditionalData?.Remove("is_truncated"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_truncated"); else _explicitNullProperties?.Remove("is_truncated"); } }
         private bool? _explicitNullValueIsTruncated = default!;
         /// <summary>The logs property</summary>
@@ -40,7 +41,7 @@ namespace Soenneker.Neon.OpenApiClient.Models
         public List<global::Soenneker.Neon.OpenApiClient.Models.ProjectBranchLogRecord> Logs { get => _explicitNullValueLogs; set { _explicitNullValueLogs = value; AdditionalData?.Remove("logs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("logs"); else _explicitNullProperties?.Remove("logs"); } }
         private List<global::Soenneker.Neon.OpenApiClient.Models.ProjectBranchLogRecord> _explicitNullValueLogs = default!;
 #endif
-        /// <summary>Pagination cursor to pass as `cursor` on the next request. Emptywhen the response is not truncated.</summary>
+        /// <summary>Pagination cursor to pass as `cursor` on the next request when safecontinuation is possible. It can be absent even when `is_truncated`is true, including when a timestamp group exceeds a read budget.Without a cursor, that query cannot resume the remaining group.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NextCursor { get => _explicitNullValueNextCursor; set { _explicitNullValueNextCursor = value; AdditionalData?.Remove("next_cursor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("next_cursor"); else _explicitNullProperties?.Remove("next_cursor"); } }

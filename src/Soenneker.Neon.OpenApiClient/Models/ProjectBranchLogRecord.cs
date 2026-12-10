@@ -43,7 +43,7 @@ namespace Soenneker.Neon.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Customer-defined OpenTelemetry log and resource attributes.</summary>
+        /// <summary>Original OpenTelemetry log and resource attributes when availablefrom the backend, preserving their keys and JSON types. Empty whenno attributes are available.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Neon.OpenApiClient.Models.ProjectBranchLogRecordAttributesProperty? Attributes { get => _explicitNullValueAttributes; set { _explicitNullValueAttributes = value; AdditionalData?.Remove("attributes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("attributes"); else _explicitNullProperties?.Remove("attributes"); } }
@@ -93,7 +93,7 @@ namespace Soenneker.Neon.OpenApiClient.Models
         public string ServiceName { get => _explicitNullValueServiceName; set { _explicitNullValueServiceName = value; AdditionalData?.Remove("service_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("service_name"); else _explicitNullProperties?.Remove("service_name"); } }
         private string _explicitNullValueServiceName = default!;
 #endif
-        /// <summary>The numeric OpenTelemetry severity.</summary>
+        /// <summary>The numeric OpenTelemetry severity, when valid and available from the backend.</summary>
         public int? SeverityNumber { get => _explicitNullValueSeverityNumber; set { _explicitNullValueSeverityNumber = value; AdditionalData?.Remove("severity_number"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("severity_number"); else _explicitNullProperties?.Remove("severity_number"); } }
         private int? _explicitNullValueSeverityNumber = default!;
         /// <summary>The original OpenTelemetry severity text.</summary>

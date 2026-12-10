@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Soenneker.Neon.OpenApiClient.Models
 {
+    /// <summary>
+    /// The effective LogQL expression must fit within 16,384 bytes afterstructured filters are compiled, values are quoted, and source exclusionsare applied. This applies to raw `logql` and all structured filters,including `body_contains`; larger queries return `invalid_logql`.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ProjectBranchLogsQueryRequest : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -72,10 +73,10 @@ namespace Soenneker.Neon.OpenApiClient.Models
         /// <summary>Exclusive end of the query window. Defaults to the current time.</summary>
         public DateTimeOffset? EndTime { get => _explicitNullValueEndTime; set { _explicitNullValueEndTime = value; AdditionalData?.Remove("end_time"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("end_time"); else _explicitNullProperties?.Remove("end_time"); } }
         private DateTimeOffset? _explicitNullValueEndTime = default!;
-        /// <summary>Maximum number of log records to return per page.</summary>
+        /// <summary>Requested maximum number of log records per page. A completetimestamp group can cause a response to exceed this value, up toa maximum of 2,000 records.</summary>
         public int? Limit { get => _explicitNullValueLimit; set { _explicitNullValueLimit = value; AdditionalData?.Remove("limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("limit"); else _explicitNullProperties?.Remove("limit"); } }
         private int? _explicitNullValueLimit = default!;
-        /// <summary>Escape hatch for selections the structured filters cannot express: araw LogQL expression, evaluated against this branch&apos;s log stream.Only stream selectors and line filters are accepted — noaggregations and no parser stages. Supplying this alongside anystructured filter is rejected with `conflicting_filters` rather thansilently ignoring one of them. `limit`, `sort_order`, and the timewindow still apply.This field passes the underlying query language through to thecaller, so unlike the rest of this contract it may change as thatbackend changes. Prefer the structured filters where they suffice.</summary>
+        /// <summary>Escape hatch for selections the structured filters cannot express: araw LogQL expression, evaluated against this branch&apos;s log stream.Supported forms include one stream selector with `=`, `!=`, `=~`,and `!~` matchers, followed by optional line filters using `|=`,`!=`, `|~`, and `!~`. Matcher and filter values must be quoted strings.For example, `{service_name=&quot;postgres&quot;} |= &quot;ERROR&quot;` selects matchinglog lines containing `ERROR`. Parser stages such as `| json` and`| logfmt`, aggregations, formatting stages such as `label_format`,`unwrap`, binary expressions, and multiple stream selectors are notsupported. Unsupported expressions return `invalid_logql`.Supplying this alongside any structured filter is rejected with`conflicting_filters`. `limit`, `sort_order`, and the time windowstill apply. The supported query-language subset may evolve;prefer structured filters where they suffice.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Logql { get => _explicitNullValueLogql; set { _explicitNullValueLogql = value; AdditionalData?.Remove("logql"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("logql"); else _explicitNullProperties?.Remove("logql"); } }
