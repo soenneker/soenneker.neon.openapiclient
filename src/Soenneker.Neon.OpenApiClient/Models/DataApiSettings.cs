@@ -81,7 +81,7 @@ namespace Soenneker.Neon.OpenApiClient.Models
         /// <summary>Maximum lifetime of the Data API&apos;s JWT cache, in seconds.</summary>
         public int? JwtCacheMaxLifetime { get => _explicitNullValueJwtCacheMaxLifetime; set { _explicitNullValueJwtCacheMaxLifetime = value; AdditionalData?.Remove("jwt_cache_max_lifetime"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jwt_cache_max_lifetime"); else _explicitNullProperties?.Remove("jwt_cache_max_lifetime"); } }
         private int? _explicitNullValueJwtCacheMaxLifetime = default!;
-        /// <summary>JWT claim key to use for role extraction</summary>
+        /// <summary>JSON path to the JWT claim that holds the database role: `$` followed by `.name`, `[&quot;key&quot;]` or `[n]` segments, such as `$.role` or `$.user.role`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? JwtRoleClaimKey { get => _explicitNullValueJwtRoleClaimKey; set { _explicitNullValueJwtRoleClaimKey = value; AdditionalData?.Remove("jwt_role_claim_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jwt_role_claim_key"); else _explicitNullProperties?.Remove("jwt_role_claim_key"); } }
@@ -122,7 +122,7 @@ namespace Soenneker.Neon.OpenApiClient.Models
             AdditionalData = new Dictionary<string, object>();
             DbAggregatesEnabled = true;
             DbAnonRole = "anonymous";
-            JwtRoleClaimKey = ".role";
+            JwtRoleClaimKey = "$.role";
             OpenapiMode = "disabled";
         }
         /// <summary>

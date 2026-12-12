@@ -15661,8 +15661,8 @@
           },
           "jwt_role_claim_key": {
             "type": "string",
-            "description": "JWT claim key to use for role extraction",
-            "default": ".role"
+            "description": "JSON path to the JWT claim that holds the database role: \u0060$\u0060 followed by \u0060.name\u0060, \u0060[\u0022key\u0022]\u0060 or \u0060[n]\u0060 segments, such as \u0060$.role\u0060 or \u0060$.user.role\u0060.",
+            "default": "$.role"
           },
           "jwt_cache_max_lifetime": {
             "type": "integer",
@@ -19265,8 +19265,8 @@
           },
           "jwt_role_claim_key": {
             "type": "string",
-            "description": "JWT claim key to use for role extraction",
-            "default": ".role"
+            "description": "JSON path to the JWT claim that holds the database role: \u0060$\u0060 followed by \u0060.name\u0060, \u0060[\u0022key\u0022]\u0060 or \u0060[n]\u0060 segments, such as \u0060$.role\u0060 or \u0060$.user.role\u0060.",
+            "default": "$.role"
           },
           "jwt_cache_max_lifetime": {
             "type": "integer",
