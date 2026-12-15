@@ -92,6 +92,31 @@ namespace Soenneker.Neon.OpenApiClient.Projects.Item.Branches.Item.Roles.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Neon.OpenApiClient.Models.RoleResponse>(requestInfo, global::Soenneker.Neon.OpenApiClient.Models.RoleResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
+        /// Switches an existing role between password and OIDC authentication withoutchanging its ownership or grants. Requires project write access.Authentication switching must be enabled for the owning organization andproject cell; otherwise, this endpoint returns 404.Switching to OIDC removes the password. Switching to password returns a newpassword, not the old one. Wait for the returned operations to complete before reconnecting.Only password-to-OIDC and OIDC-to-password transitions are supported; same-moderequests, OAuth/no-login roles, and updates to existing OIDC configuration are rejected.OIDC is available only for projects linked to an active Vercel Marketplaceinstallation. Console derives the issuer, signing-key endpoint, and audience;callers cannot supply OIDC trust configuration.Switching to an issuer already used by another OIDC role on the branch witha different provider or audience is also rejected.Vercel environment variables are not updated automatically. When switchingback to password authentication, securely store the new password and updateyour application&apos;s credentials before reconnecting.
+        /// </summary>
+        /// <returns>A <see cref="global::Soenneker.Neon.OpenApiClient.Models.RoleOperations"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Soenneker.Neon.OpenApiClient.Models.GeneralError">When receiving a 4XX or 5XX status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Soenneker.Neon.OpenApiClient.Models.RoleOperations?> PatchAsync(global::Soenneker.Neon.OpenApiClient.Models.RoleUpdateRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Soenneker.Neon.OpenApiClient.Models.RoleOperations> PatchAsync(global::Soenneker.Neon.OpenApiClient.Models.RoleUpdateRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "XXX", global::Soenneker.Neon.OpenApiClient.Models.GeneralError.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Soenneker.Neon.OpenApiClient.Models.RoleOperations>(requestInfo, global::Soenneker.Neon.OpenApiClient.Models.RoleOperations.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
         /// Deletes the specified Postgres role from the branch.For related information, see [Manage roles](https://neon.com/docs/manage/roles/).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
@@ -127,6 +152,28 @@ namespace Soenneker.Neon.OpenApiClient.Projects.Item.Branches.Item.Roles.Item
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
+            return requestInfo;
+        }
+        /// <summary>
+        /// Switches an existing role between password and OIDC authentication withoutchanging its ownership or grants. Requires project write access.Authentication switching must be enabled for the owning organization andproject cell; otherwise, this endpoint returns 404.Switching to OIDC removes the password. Switching to password returns a newpassword, not the old one. Wait for the returned operations to complete before reconnecting.Only password-to-OIDC and OIDC-to-password transitions are supported; same-moderequests, OAuth/no-login roles, and updates to existing OIDC configuration are rejected.OIDC is available only for projects linked to an active Vercel Marketplaceinstallation. Console derives the issuer, signing-key endpoint, and audience;callers cannot supply OIDC trust configuration.Switching to an issuer already used by another OIDC role on the branch witha different provider or audience is also rejected.Vercel environment variables are not updated automatically. When switchingback to password authentication, securely store the new password and updateyour application&apos;s credentials before reconnecting.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToPatchRequestInformation(global::Soenneker.Neon.OpenApiClient.Models.RoleUpdateRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToPatchRequestInformation(global::Soenneker.Neon.OpenApiClient.Models.RoleUpdateRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = new RequestInformation(Method.PATCH, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
         /// <summary>

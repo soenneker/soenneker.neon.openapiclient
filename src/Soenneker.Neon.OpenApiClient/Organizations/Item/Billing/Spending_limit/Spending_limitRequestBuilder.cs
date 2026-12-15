@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Neon.OpenApiClient.Models;
+using Soenneker.Neon.OpenApiClient.Organizations.Item.Billing.Spending_limit.Disable;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -17,6 +18,11 @@ namespace Soenneker.Neon.OpenApiClient.Organizations.Item.Billing.Spending_limit
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Spending_limitRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The disable property</summary>
+        public global::Soenneker.Neon.OpenApiClient.Organizations.Item.Billing.Spending_limit.Disable.DisableRequestBuilder Disable
+        {
+            get => new global::Soenneker.Neon.OpenApiClient.Organizations.Item.Billing.Spending_limit.Disable.DisableRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Neon.OpenApiClient.Organizations.Item.Billing.Spending_limit.Spending_limitRequestBuilder"/> and sets the default values.
         /// </summary>
@@ -34,7 +40,7 @@ namespace Soenneker.Neon.OpenApiClient.Organizations.Item.Billing.Spending_limit
         {
         }
         /// <summary>
-        /// Removes the organization&apos;s monthly spending notification threshold, which stops the spending notification emails.Idempotent: removing an already-unset threshold still succeeds.Available to organization admins on Launch and Scale plans only. Other plans return `422`.
+        /// Removes the configured monthly spending limit for the specified organization.Idempotent — removing an already-unset limit still succeeds.Available to organization admins on non-free plans, including during rollout rollback.Free plans return `422`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Neon.OpenApiClient.Models.DeleteOrganizationSpendingLimit200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -57,7 +63,7 @@ namespace Soenneker.Neon.OpenApiClient.Organizations.Item.Billing.Spending_limit
             return await RequestAdapter.SendAsync<global::Soenneker.Neon.OpenApiClient.Models.DeleteOrganizationSpendingLimit200Response>(requestInfo, global::Soenneker.Neon.OpenApiClient.Models.DeleteOrganizationSpendingLimit200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the organization&apos;s monthly spending notification threshold, in cents.Neon emails organization admins when monthly charges reach 80% and 100% of the threshold.The threshold is an alert only: it doesn&apos;t cap spending or suspend computes.`spending_limit_cents: null` indicates that no threshold is set.Available to organization members with read access on Launch and Scale plans only. Other plans return `422`.See [Spending notifications](https://neon.com/docs/introduction/spending-notifications).
+        /// Returns the organization&apos;s monthly spending notification threshold, in cents, and spending limit status.Neon emails organization admins when monthly charges reach 80% and 100% of the threshold.Service suspension follows the saved `spending_limit_enabled` setting.`spending_limit_cents: null` indicates that no limit is currently set.Available to organization members with read access on Launch V3 and Scale V3.Other paid plans require the organization spending-limit rollout. Free plans andpaid plans outside their required rollout return `422`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Neon.OpenApiClient.Models.SpendingLimitResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -80,7 +86,7 @@ namespace Soenneker.Neon.OpenApiClient.Organizations.Item.Billing.Spending_limit
             return await RequestAdapter.SendAsync<global::Soenneker.Neon.OpenApiClient.Models.SpendingLimitResponse>(requestInfo, global::Soenneker.Neon.OpenApiClient.Models.SpendingLimitResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Sets a monthly spending notification threshold for the organization, in cents.Neon emails organization admins when monthly charges reach 80% and 100% of the threshold.The threshold is an alert only: computes keep running when it&apos;s reached.To remove the threshold, send a DELETE request to this endpoint.Available to organization admins on Launch and Scale plans only. Other plans return `422`.See [Spending notifications](https://neon.com/docs/introduction/spending-notifications).
+        /// Sets the monthly spending limit for the specified organization.To remove a previously configured limit, send a DELETE request to this endpoint.When a limit is configured, email notifications are sent at 80% and 100% of the limit.New limits default to suspension when service suspension is available for the organization.Set `spending_limit_enabled` to false to create a notification-only limit.When `spending_limit_enabled` is true, reaching the observed current-invoice limit suspends eligible services.Amount-only updates to existing limits preserve the current enforcement setting.Configuration is saved even before current-invoice usage is available. An enabled limitawaiting evaluation returns null usage and observation time, with status and enforcement_statuspending. An existing unexpired restriction continues to report reached until a valid decisionclears it or it expires; increases and disables can recover without a fresh observation.Available to organization admins on Launch V3 and Scale V3. Other paid plans requirethe organization spending-limit rollout. Free plans and paid plans outside theirrequired rollout return `422`.See [Spending notifications](https://neon.com/docs/introduction/spending-notifications).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Neon.OpenApiClient.Models.SpendingLimitResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -105,7 +111,7 @@ namespace Soenneker.Neon.OpenApiClient.Organizations.Item.Billing.Spending_limit
             return await RequestAdapter.SendAsync<global::Soenneker.Neon.OpenApiClient.Models.SpendingLimitResponse>(requestInfo, global::Soenneker.Neon.OpenApiClient.Models.SpendingLimitResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Removes the organization&apos;s monthly spending notification threshold, which stops the spending notification emails.Idempotent: removing an already-unset threshold still succeeds.Available to organization admins on Launch and Scale plans only. Other plans return `422`.
+        /// Removes the configured monthly spending limit for the specified organization.Idempotent — removing an already-unset limit still succeeds.Available to organization admins on non-free plans, including during rollout rollback.Free plans return `422`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -124,7 +130,7 @@ namespace Soenneker.Neon.OpenApiClient.Organizations.Item.Billing.Spending_limit
             return requestInfo;
         }
         /// <summary>
-        /// Returns the organization&apos;s monthly spending notification threshold, in cents.Neon emails organization admins when monthly charges reach 80% and 100% of the threshold.The threshold is an alert only: it doesn&apos;t cap spending or suspend computes.`spending_limit_cents: null` indicates that no threshold is set.Available to organization members with read access on Launch and Scale plans only. Other plans return `422`.See [Spending notifications](https://neon.com/docs/introduction/spending-notifications).
+        /// Returns the organization&apos;s monthly spending notification threshold, in cents, and spending limit status.Neon emails organization admins when monthly charges reach 80% and 100% of the threshold.Service suspension follows the saved `spending_limit_enabled` setting.`spending_limit_cents: null` indicates that no limit is currently set.Available to organization members with read access on Launch V3 and Scale V3.Other paid plans require the organization spending-limit rollout. Free plans andpaid plans outside their required rollout return `422`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -143,7 +149,7 @@ namespace Soenneker.Neon.OpenApiClient.Organizations.Item.Billing.Spending_limit
             return requestInfo;
         }
         /// <summary>
-        /// Sets a monthly spending notification threshold for the organization, in cents.Neon emails organization admins when monthly charges reach 80% and 100% of the threshold.The threshold is an alert only: computes keep running when it&apos;s reached.To remove the threshold, send a DELETE request to this endpoint.Available to organization admins on Launch and Scale plans only. Other plans return `422`.See [Spending notifications](https://neon.com/docs/introduction/spending-notifications).
+        /// Sets the monthly spending limit for the specified organization.To remove a previously configured limit, send a DELETE request to this endpoint.When a limit is configured, email notifications are sent at 80% and 100% of the limit.New limits default to suspension when service suspension is available for the organization.Set `spending_limit_enabled` to false to create a notification-only limit.When `spending_limit_enabled` is true, reaching the observed current-invoice limit suspends eligible services.Amount-only updates to existing limits preserve the current enforcement setting.Configuration is saved even before current-invoice usage is available. An enabled limitawaiting evaluation returns null usage and observation time, with status and enforcement_statuspending. An existing unexpired restriction continues to report reached until a valid decisionclears it or it expires; increases and disables can recover without a fresh observation.Available to organization admins on Launch V3 and Scale V3. Other paid plans requirethe organization spending-limit rollout. Free plans and paid plans outside theirrequired rollout return `422`.See [Spending notifications](https://neon.com/docs/introduction/spending-notifications).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

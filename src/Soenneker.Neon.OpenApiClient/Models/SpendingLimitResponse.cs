@@ -17,15 +17,81 @@ namespace Soenneker.Neon.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("current_usage_cents") is null) { _explicitNullValueCurrentUsageCents = default!; _explicitNullProperties?.Remove("current_usage_cents"); }
+            else if (parseNode.GetChildNode("current_usage_cents") is { } nullNodeCurrentUsageCents && nullNodeCurrentUsageCents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CurrentUsageCents = null;
+            if (parseNode.GetChildNode("enforcement_status") is null) { _explicitNullValueEnforcementStatus = default!; _explicitNullProperties?.Remove("enforcement_status"); }
+            else if (parseNode.GetChildNode("enforcement_status") is { } nullNodeEnforcementStatus && nullNodeEnforcementStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnforcementStatus = null;
+            if (parseNode.GetChildNode("invoice_period_id") is null) { _explicitNullValueInvoicePeriodId = default!; _explicitNullProperties?.Remove("invoice_period_id"); }
+            else if (parseNode.GetChildNode("invoice_period_id") is { } nullNodeInvoicePeriodId && nullNodeInvoicePeriodId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InvoicePeriodId = null;
+            if (parseNode.GetChildNode("monitoring_delay") is null) { _explicitNullValueMonitoringDelay = default!; _explicitNullProperties?.Remove("monitoring_delay"); }
+            else if (parseNode.GetChildNode("monitoring_delay") is { } nullNodeMonitoringDelay && nullNodeMonitoringDelay.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MonitoringDelay = null;
+            if (parseNode.GetChildNode("period_ends_at") is null) { _explicitNullValuePeriodEndsAt = default!; _explicitNullProperties?.Remove("period_ends_at"); }
+            else if (parseNode.GetChildNode("period_ends_at") is { } nullNodePeriodEndsAt && nullNodePeriodEndsAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PeriodEndsAt = null;
             if (parseNode.GetChildNode("spending_limit_cents") is null) { _explicitNullValueSpendingLimitCents = default!; _explicitNullProperties?.Remove("spending_limit_cents"); }
             else if (parseNode.GetChildNode("spending_limit_cents") is { } nullNodeSpendingLimitCents && nullNodeSpendingLimitCents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SpendingLimitCents = null;
+            if (parseNode.GetChildNode("spending_limit_enabled") is null) { _explicitNullValueSpendingLimitEnabled = default!; _explicitNullProperties?.Remove("spending_limit_enabled"); }
+            else if (parseNode.GetChildNode("spending_limit_enabled") is { } nullNodeSpendingLimitEnabled && nullNodeSpendingLimitEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SpendingLimitEnabled = null;
+            if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
+            else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
+            if (parseNode.GetChildNode("usage_observed_at") is null) { _explicitNullValueUsageObservedAt = default!; _explicitNullProperties?.Remove("usage_observed_at"); }
+            else if (parseNode.GetChildNode("usage_observed_at") is { } nullNodeUsageObservedAt && nullNodeUsageObservedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UsageObservedAt = null;
+            if (parseNode.GetChildNode("warning") is null) { _explicitNullValueWarning = default!; _explicitNullProperties?.Remove("warning"); }
+            else if (parseNode.GetChildNode("warning") is { } nullNodeWarning && nullNodeWarning.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Warning = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Latest observed cost of the current open invoice; null when unavailable.</summary>
+        public long? CurrentUsageCents { get => _explicitNullValueCurrentUsageCents; set { _explicitNullValueCurrentUsageCents = value; AdditionalData?.Remove("current_usage_cents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("current_usage_cents"); else _explicitNullProperties?.Remove("current_usage_cents"); } }
+        private long? _explicitNullValueCurrentUsageCents = default!;
+        /// <summary>off means suspension is disabled and no recovery acknowledgement is pending; pending means evaluation or target acknowledgement is outstanding, including recovery; applied means every known target acknowledged the current enabled decision. It does not confirm that every workload finished stopping.</summary>
+        public global::Soenneker.Neon.OpenApiClient.Models.SpendingLimitEnforcementStatus? EnforcementStatus { get => _explicitNullValueEnforcementStatus; set { _explicitNullValueEnforcementStatus = value; AdditionalData?.Remove("enforcement_status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enforcement_status"); else _explicitNullProperties?.Remove("enforcement_status"); } }
+        private global::Soenneker.Neon.OpenApiClient.Models.SpendingLimitEnforcementStatus? _explicitNullValueEnforcementStatus = default!;
+        /// <summary>The current invoice&apos;s consumption-period identifier.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? InvoicePeriodId { get => _explicitNullValueInvoicePeriodId; set { _explicitNullValueInvoicePeriodId = value; AdditionalData?.Remove("invoice_period_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("invoice_period_id"); else _explicitNullProperties?.Remove("invoice_period_id"); } }
+        private string? _explicitNullValueInvoicePeriodId = default!;
+#nullable restore
+#else
+        public string InvoicePeriodId { get => _explicitNullValueInvoicePeriodId; set { _explicitNullValueInvoicePeriodId = value; AdditionalData?.Remove("invoice_period_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("invoice_period_id"); else _explicitNullProperties?.Remove("invoice_period_id"); } }
+        private string _explicitNullValueInvoicePeriodId = default!;
+#endif
+        /// <summary>Expected usage detection delay, currently 1-2 hours.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MonitoringDelay { get => _explicitNullValueMonitoringDelay; set { _explicitNullValueMonitoringDelay = value; AdditionalData?.Remove("monitoring_delay"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("monitoring_delay"); else _explicitNullProperties?.Remove("monitoring_delay"); } }
+        private string? _explicitNullValueMonitoringDelay = default!;
+#nullable restore
+#else
+        public string MonitoringDelay { get => _explicitNullValueMonitoringDelay; set { _explicitNullValueMonitoringDelay = value; AdditionalData?.Remove("monitoring_delay"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("monitoring_delay"); else _explicitNullProperties?.Remove("monitoring_delay"); } }
+        private string _explicitNullValueMonitoringDelay = default!;
+#endif
+        /// <summary>Next UTC calendar-month boundary, when Console evaluates and explicitly clears or replaces the restriction.</summary>
+        public DateTimeOffset? PeriodEndsAt { get => _explicitNullValuePeriodEndsAt; set { _explicitNullValuePeriodEndsAt = value; AdditionalData?.Remove("period_ends_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("period_ends_at"); else _explicitNullProperties?.Remove("period_ends_at"); } }
+        private DateTimeOffset? _explicitNullValuePeriodEndsAt = default!;
         /// <summary>Monthly spending notification threshold in cents. `null` indicatesthat no threshold is currently configured.</summary>
         public long? SpendingLimitCents { get => _explicitNullValueSpendingLimitCents; set { _explicitNullValueSpendingLimitCents = value; AdditionalData?.Remove("spending_limit_cents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("spending_limit_cents"); else _explicitNullProperties?.Remove("spending_limit_cents"); } }
         private long? _explicitNullValueSpendingLimitCents = default!;
+        /// <summary>Whether service suspension is enabled for the organization&apos;s spending limit.</summary>
+        public bool? SpendingLimitEnabled { get => _explicitNullValueSpendingLimitEnabled; set { _explicitNullValueSpendingLimitEnabled = value; AdditionalData?.Remove("spending_limit_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("spending_limit_enabled"); else _explicitNullProperties?.Remove("spending_limit_enabled"); } }
+        private bool? _explicitNullValueSpendingLimitEnabled = default!;
+        /// <summary>off means suspension is disabled; pending awaits usable current-invoice usage. active means usage is below 80% of the limit, or a previous block can safely be released without fresh usage. approaching means usage is at least 80% and below the limit. reached means the observed limit was reached or an unexpired block is retained. Unavailable is a UI condition for failed or incomplete status reads, not a wire value. See the spending-limit runbook for recovery and state transitions.</summary>
+        public global::Soenneker.Neon.OpenApiClient.Models.SpendingLimitStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
+        private global::Soenneker.Neon.OpenApiClient.Models.SpendingLimitStatus? _explicitNullValueStatus = default!;
+        /// <summary>When the current invoice cost was last successfully observed.</summary>
+        public DateTimeOffset? UsageObservedAt { get => _explicitNullValueUsageObservedAt; set { _explicitNullValueUsageObservedAt = value; AdditionalData?.Remove("usage_observed_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("usage_observed_at"); else _explicitNullProperties?.Remove("usage_observed_at"); } }
+        private DateTimeOffset? _explicitNullValueUsageObservedAt = default!;
+        /// <summary>Explains when observed usage already reaches the proposed enforced limit.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Warning { get => _explicitNullValueWarning; set { _explicitNullValueWarning = value; AdditionalData?.Remove("warning"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("warning"); else _explicitNullProperties?.Remove("warning"); } }
+        private string? _explicitNullValueWarning = default!;
+#nullable restore
+#else
+        public string Warning { get => _explicitNullValueWarning; set { _explicitNullValueWarning = value; AdditionalData?.Remove("warning"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("warning"); else _explicitNullProperties?.Remove("warning"); } }
+        private string _explicitNullValueWarning = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Neon.OpenApiClient.Models.SpendingLimitResponse"/> and sets the default values.
         /// </summary>
@@ -49,9 +115,18 @@ namespace Soenneker.Neon.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
+                { "current_usage_cents", n => { CurrentUsageCents = n.GetLongValue(); } },
+                { "enforcement_status", n => { var parsed = n.GetEnumValue<global::Soenneker.Neon.OpenApiClient.Models.SpendingLimitEnforcementStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueEnforcementStatus = default; _explicitNullProperties?.Remove("enforcement_status"); AdditionalData["enforcement_status"] = unknown; } else { EnforcementStatus = parsed; AdditionalData.Remove("enforcement_status"); } } },
+                { "invoice_period_id", n => { InvoicePeriodId = n.GetStringValue(); } },
+                { "monitoring_delay", n => { MonitoringDelay = n.GetStringValue(); } },
+                { "period_ends_at", n => { PeriodEndsAt = n.GetDateTimeOffsetValue(); } },
                 { "spending_limit_cents", n => { SpendingLimitCents = n.GetLongValue(); } },
+                { "spending_limit_enabled", n => { SpendingLimitEnabled = n.GetBoolValue(); } },
+                { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.Neon.OpenApiClient.Models.SpendingLimitStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
+                { "usage_observed_at", n => { UsageObservedAt = n.GetDateTimeOffsetValue(); } },
+                { "warning", n => { Warning = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -61,7 +136,16 @@ namespace Soenneker.Neon.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteLongValue("current_usage_cents", CurrentUsageCents);
+            writer.WriteEnumValue<global::Soenneker.Neon.OpenApiClient.Models.SpendingLimitEnforcementStatus>("enforcement_status", EnforcementStatus);
+            writer.WriteStringValue("invoice_period_id", InvoicePeriodId);
+            writer.WriteStringValue("monitoring_delay", MonitoringDelay);
+            writer.WriteDateTimeOffsetValue("period_ends_at", PeriodEndsAt);
             writer.WriteLongValue("spending_limit_cents", SpendingLimitCents);
+            writer.WriteBoolValue("spending_limit_enabled", SpendingLimitEnabled);
+            writer.WriteEnumValue<global::Soenneker.Neon.OpenApiClient.Models.SpendingLimitStatus>("status", Status);
+            writer.WriteDateTimeOffsetValue("usage_observed_at", UsageObservedAt);
+            writer.WriteStringValue("warning", Warning);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

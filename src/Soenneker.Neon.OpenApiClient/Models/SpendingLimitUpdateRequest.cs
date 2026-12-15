@@ -19,13 +19,18 @@ namespace Soenneker.Neon.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("spending_limit_cents") is null) { _explicitNullValueSpendingLimitCents = default!; _explicitNullProperties?.Remove("spending_limit_cents"); }
             else if (parseNode.GetChildNode("spending_limit_cents") is { } nullNodeSpendingLimitCents && nullNodeSpendingLimitCents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SpendingLimitCents = null;
+            if (parseNode.GetChildNode("spending_limit_enabled") is null) { _explicitNullValueSpendingLimitEnabled = default!; _explicitNullProperties?.Remove("spending_limit_enabled"); }
+            else if (parseNode.GetChildNode("spending_limit_enabled") is { } nullNodeSpendingLimitEnabled && nullNodeSpendingLimitEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SpendingLimitEnabled = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Monthly spending notification threshold in cents. Must be positive.To remove a previously configured threshold, send a DELETE requestto the spending_limit endpoint — `0` and `null` are rejected here.The threshold is alert-only: notifications are sent at 80% and 100%,but computes are not suspended. Setting a threshold below theperiod&apos;s already-accrued spend is permitted and triggers theover-limit notification on the next worker run.</summary>
+        /// <summary>Monthly spending limit in cents. Must be positive. To remove apreviously configured limit, send a DELETE request to thespending_limit endpoint — `0` and `null` are rejected here.Notifications fire at 80% and 100%. New limits default to suspensionwhen service suspension is available for the organization. Amount-onlyupdates to existing limits preserve the current enforcement setting.</summary>
         public long? SpendingLimitCents { get => _explicitNullValueSpendingLimitCents; set { _explicitNullValueSpendingLimitCents = value; AdditionalData?.Remove("spending_limit_cents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("spending_limit_cents"); else _explicitNullProperties?.Remove("spending_limit_cents"); } }
         private long? _explicitNullValueSpendingLimitCents = default!;
+        /// <summary>Suspend eligible services when observed current-invoice usage reachesthis amount. Omission defaults to true for new limits when service suspensionis available, and preserves the saved setting for existing limits.False disables suspension while retaining spending notifications.Monitoring can lag usage by 1-2 hours and storage charges continue.</summary>
+        public bool? SpendingLimitEnabled { get => _explicitNullValueSpendingLimitEnabled; set { _explicitNullValueSpendingLimitEnabled = value; AdditionalData?.Remove("spending_limit_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("spending_limit_enabled"); else _explicitNullProperties?.Remove("spending_limit_enabled"); } }
+        private bool? _explicitNullValueSpendingLimitEnabled = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Neon.OpenApiClient.Models.SpendingLimitUpdateRequest"/> and sets the default values.
         /// </summary>
@@ -52,6 +57,7 @@ namespace Soenneker.Neon.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "spending_limit_cents", n => { SpendingLimitCents = n.GetLongValue(); } },
+                { "spending_limit_enabled", n => { SpendingLimitEnabled = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -62,6 +68,7 @@ namespace Soenneker.Neon.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteLongValue("spending_limit_cents", SpendingLimitCents);
+            writer.WriteBoolValue("spending_limit_enabled", SpendingLimitEnabled);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }
