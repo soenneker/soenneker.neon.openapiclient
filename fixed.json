@@ -13655,13 +13655,6 @@
             "description": "A literal value to set on the column when masking.\n"
           }
         },
-        "example": {
-          "database_name": "neondb",
-          "schema_name": "public",
-          "table_name": "users",
-          "column_name": "email",
-          "masking_function": "anon.fake_email()"
-        },
         "x-sensitive": [
           "database_name",
           "schema_name",
@@ -13669,7 +13662,14 @@
           "column_name",
           "masking_function",
           "masking_value"
-        ]
+        ],
+        "example": {
+          "database_name": "neondb",
+          "schema_name": "public",
+          "table_name": "users",
+          "column_name": "email",
+          "masking_function": "anon.fake_email()"
+        }
       },
       "MaskingRulesResponse": {
         "required": [
@@ -13749,6 +13749,9 @@
             "$ref": "#/components/schemas/AnonymizationRunMetadata"
           }
         },
+        "x-sensitive": [
+          "state"
+        ],
         "example": {
           "branch_id": "br-aged-salad-637688",
           "project_id": "simple-truth-637688",
@@ -13762,10 +13765,7 @@
             "triggered_by": "df6c5f70-6cbf-4c8c-9e7a-74c3ddbd8f9f",
             "masked_columns": 12
           }
-        },
-        "x-sensitive": [
-          "state"
-        ]
+        }
       },
       "AnonymizationRunMetadata": {
         "type": "object",
@@ -14004,6 +14004,9 @@
             "description": "Attached compute\u0027s release version number.\n"
           }
         },
+        "x-sensitive": [
+          "host"
+        ],
         "example": {
           "host": "ep-silent-smoke-806639.us-east-2.aws.neon.tech",
           "id": "ep-silent-smoke-806639",
@@ -14029,10 +14032,7 @@
           "proxy_host": "us-east-2.aws.neon.tech",
           "suspend_timeout_seconds": 0,
           "provisioner": "k8s-neonvm"
-        },
-        "x-sensitive": [
-          "host"
-        ]
+        }
       },
       "EndpointState": {
         "enum": [
@@ -14441,16 +14441,16 @@
             "format": "date-time"
           }
         },
+        "x-sensitive": [
+          "password"
+        ],
         "example": {
           "branch_id": "br-wispy-meadow-118737",
           "name": "casey",
           "protected": false,
           "created_at": "2022-11-23T17:42:25Z",
           "updated_at": "2022-11-23T17:42:25Z"
-        },
-        "x-sensitive": [
-          "password"
-        ]
+        }
       },
       "RoleCreateRequest": {
         "required": [
@@ -20689,12 +20689,12 @@
           "type": "string"
         },
         "description": "A free-form map of string key-value pairs for attaching metadata to a resource (for example, a git commit reference). Maximum 50 entries.",
-        "example": {
-          "github-commit-ref": "github-branch-name"
-        },
         "x-tags": [
           "Branch"
-        ]
+        ],
+        "example": {
+          "github-commit-ref": "github-branch-name"
+        }
       },
       "EndpointSettingsDataPgSettings": {
         "type": "object",
@@ -20735,12 +20735,12 @@
           "type": "string"
         },
         "description": "A free-form map of string key-value pairs for attaching metadata to a resource (for example, a git commit reference). Maximum 50 entries.",
-        "example": {
-          "github-commit-ref": "github-branch-name"
-        },
         "x-tags": [
           "Branch"
-        ]
+        ],
+        "example": {
+          "github-commit-ref": "github-branch-name"
+        }
       },
       "ProjectBranchLogRecordAttributesProperty": {
         "type": "object",
@@ -20781,12 +20781,12 @@
           "type": "string"
         },
         "description": "A free-form map of string key-value pairs for attaching metadata to a resource (for example, a git commit reference). Maximum 50 entries.",
-        "example": {
-          "github-commit-ref": "github-branch-name"
-        },
         "x-tags": [
           "Branch"
-        ]
+        ],
+        "example": {
+          "github-commit-ref": "github-branch-name"
+        }
       },
       "ListProjects200ResponseApplications": {
         "type": "object",
@@ -20815,12 +20815,12 @@
           "type": "string"
         },
         "description": "A free-form map of string key-value pairs for attaching metadata to a resource (for example, a git commit reference). Maximum 50 entries.",
-        "example": {
-          "github-commit-ref": "github-branch-name"
-        },
         "x-tags": [
           "Branch"
-        ]
+        ],
+        "example": {
+          "github-commit-ref": "github-branch-name"
+        }
       },
       "ListProjectBranches200ResponseAnnotations": {
         "type": "object",
@@ -22624,12 +22624,12 @@
         "type": "string"
       },
       "description": "A free-form map of string key-value pairs for attaching metadata to a resource (for example, a git commit reference). Maximum 50 entries.",
-      "example": {
-        "github-commit-ref": "github-branch-name"
-      },
       "x-tags": [
         "Branch"
-      ]
+      ],
+      "example": {
+        "github-commit-ref": "github-branch-name"
+      }
     },
     "AnnotationCreateValueRequest": {
       "type": "object",
@@ -22681,6 +22681,9 @@
         }
       },
       "description": "A map where key is a project ID and a value is a list of installed applications.\n",
+      "x-tags": [
+        "Project"
+      ],
       "example": {
         "applications": {
           "winter-boat-259881": [
@@ -22690,10 +22693,7 @@
             "opentelemetry"
           ]
         }
-      },
-      "x-tags": [
-        "Project"
-      ]
+      }
     },
     "ProjectsIntegrationsMapResponse": {
       "required": [
@@ -22706,6 +22706,9 @@
         }
       },
       "description": "A map where key is a project ID and a value is a list of installed integrations.\n",
+      "x-tags": [
+        "Project"
+      ],
       "example": {
         "integrations": {
           "winter-boat-259881": [
@@ -22715,10 +22718,7 @@
             "opentelemetry"
           ]
         }
-      },
-      "x-tags": [
-        "Project"
-      ]
+      }
     },
     "CursorPaginationResponse": {
       "type": "object",
@@ -23257,12 +23257,12 @@
         "type": "string"
       },
       "description": "A free-form map of string key-value pairs for attaching metadata to a resource (for example, a git commit reference). Maximum 50 entries.",
-      "example": {
-        "github-commit-ref": "github-branch-name"
-      },
       "x-tags": [
         "Branch"
-      ]
+      ],
+      "example": {
+        "github-commit-ref": "github-branch-name"
+      }
     },
     "AnnotationsMapResponseAnnotationsProperty": {
       "type": "object",
