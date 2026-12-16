@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Neon.OpenApiClient.Models
 {
     /// <summary>
-    /// Properties of the role to create.
+    /// Properties of the role to create. Omitted membership_roles defaults to[&quot;neon_superuser&quot;]. To set attributes, explicitly send membership_roles: [].
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RoleCreateRequestRole : IAdditionalDataHolder, IParsable

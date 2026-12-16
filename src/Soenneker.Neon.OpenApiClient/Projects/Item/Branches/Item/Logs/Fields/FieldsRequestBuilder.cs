@@ -19,7 +19,7 @@ namespace Soenneker.Neon.OpenApiClient.Projects.Item.Branches.Item.Logs.Fields
     public partial class FieldsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.Neon.OpenApiClient.projects.item.branches.item.logs.fields.item collection</summary>
-        /// <param name="position">The log field whose distinct values should be returned. Must be one ofthe names returned by the log fields endpoint for this branch.</param>
+        /// <param name="position">The log field whose distinct values should be returned. Must be one ofthe names returned by the log fields endpoint.</param>
         /// <returns>A <see cref="global::Soenneker.Neon.OpenApiClient.Projects.Item.Branches.Item.Logs.Fields.Item.WithFieldNameItemRequestBuilder"/></returns>
         public global::Soenneker.Neon.OpenApiClient.Projects.Item.Branches.Item.Logs.Fields.Item.WithFieldNameItemRequestBuilder this[string position]
         {
@@ -47,7 +47,7 @@ namespace Soenneker.Neon.OpenApiClient.Projects.Item.Branches.Item.Logs.Fields
         {
         }
         /// <summary>
-        /// Lists the low-cardinality log fields observed on this branch whosedistinct values can be discovered with the log field-values endpoint.The set is computed per branch and grows as new fields are observed, sotreat it as data rather than a fixed list: discover a field here, thenpass it as `field_name` to the field-values endpoint.**Note**: This endpoint is currently in Private Beta.
+        /// The `fields` array currently contains `service_name`, `severity_text`,`scope_name`, and `entity_type`, matching the names returned by theConsole telemetry Loki route`GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/labels`.Read `fields` in this response to discover names available for valuelookup; it does not list every stored log attribute.For Loki&apos;s `status`/`data` response shape, use the telemetry route`GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/label/{name}/values`.The API v2 field-values route returns `values` and `is_truncated`; Lokireturns `data` and may include `warnings` when results are capped. Neitherroute has cursor pagination. API v2 returns `unknown_field` for anunadvertised name; Loki returns an empty `data` list for an unsupportedlabel name.**Note**: This endpoint is currently in Private Beta.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Neon.OpenApiClient.Models.ProjectBranchLogFieldsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -74,7 +74,7 @@ namespace Soenneker.Neon.OpenApiClient.Projects.Item.Branches.Item.Logs.Fields
             return await RequestAdapter.SendAsync<global::Soenneker.Neon.OpenApiClient.Models.ProjectBranchLogFieldsResponse>(requestInfo, global::Soenneker.Neon.OpenApiClient.Models.ProjectBranchLogFieldsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists the low-cardinality log fields observed on this branch whosedistinct values can be discovered with the log field-values endpoint.The set is computed per branch and grows as new fields are observed, sotreat it as data rather than a fixed list: discover a field here, thenpass it as `field_name` to the field-values endpoint.**Note**: This endpoint is currently in Private Beta.
+        /// The `fields` array currently contains `service_name`, `severity_text`,`scope_name`, and `entity_type`, matching the names returned by theConsole telemetry Loki route`GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/labels`.Read `fields` in this response to discover names available for valuelookup; it does not list every stored log attribute.For Loki&apos;s `status`/`data` response shape, use the telemetry route`GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/label/{name}/values`.The API v2 field-values route returns `values` and `is_truncated`; Lokireturns `data` and may include `warnings` when results are capped. Neitherroute has cursor pagination. API v2 returns `unknown_field` for anunadvertised name; Loki returns an empty `data` list for an unsupportedlabel name.**Note**: This endpoint is currently in Private Beta.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

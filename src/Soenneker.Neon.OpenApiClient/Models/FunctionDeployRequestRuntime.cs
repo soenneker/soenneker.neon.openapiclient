@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Neon.OpenApiClient.Models
 {
-    /// <summary>The function&apos;s runtime. Without it, a new function runs on`nodejs24` and an existing one keeps its runtime; a function&apos;sruntime never changes, so naming a different one is refused.`python314` runs a Python ASGI app from a bundle the Neon CLIbuilds. It is available only to accounts it is enabled for;others get HTTP 403.</summary>
+    /// <summary>The function&apos;s runtime. Without it, a new function runs on`nodejs24` and an existing one keeps its runtime; a function&apos;sruntime never changes, so naming a different one is refused.`python314` runs a Python ASGI app from a bundle the Neon CLIbuilds. It is available only to accounts it is enabled for;others get HTTP 403 with code `function_runtime_unavailable`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum FunctionDeployRequestRuntime
     {

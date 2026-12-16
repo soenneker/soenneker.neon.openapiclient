@@ -23,7 +23,7 @@ namespace Soenneker.Neon.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Log field names observed on this branch, each usable as `field_name`on the log field-values endpoint. Computed per branch rather thanfixed by this specification, so clients should not assume aparticular set.</summary>
+        /// <summary>The low-cardinality stream-label names currently returned for valuediscovery include `service_name`, `severity_text`, `scope_name`, and`entity_type`. Read this array to discover names available for valuelookup; it does not enumerate every stored log attribute.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Fields { get => _explicitNullValueFields; set { _explicitNullValueFields = value; AdditionalData?.Remove("fields"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fields"); else _explicitNullProperties?.Remove("fields"); } }
