@@ -9436,7 +9436,7 @@
           "Logs"
         ],
         "summary": "List branch log fields",
-        "description": "The \u0060fields\u0060 array currently contains \u0060service_name\u0060, \u0060severity_text\u0060,\n\u0060scope_name\u0060, and \u0060entity_type\u0060, matching the names returned by the\nConsole telemetry Loki route\n\u0060GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/labels\u0060.\nRead \u0060fields\u0060 in this response to discover names available for value\nlookup; it does not list every stored log attribute.\n\nFor Loki\u0027s \u0060status\u0060/\u0060data\u0060 response shape, use the telemetry route\n\u0060GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/label/{name}/values\u0060.\nThe API v2 field-values route returns \u0060values\u0060 and \u0060is_truncated\u0060; Loki\nreturns \u0060data\u0060 and may include \u0060warnings\u0060 when results are capped. Neither\nroute has cursor pagination. API v2 returns \u0060unknown_field\u0060 for an\nunadvertised name; Loki returns an empty \u0060data\u0060 list for an unsupported\nlabel name.\n\n**Note**: This endpoint is currently in Private Beta.\n",
+        "description": "Read \u0060fields\u0060 to discover names accepted for value lookup, such as\n\u0060service_name\u0060 and \u0060entity_type\u0060; it does not list every stored attribute.\nDiscover Loki names separately with\n\u0060GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/labels\u0060.\nIts sibling \u0060/label/{name}/values\u0060 returns \u0060status\u0060/\u0060data\u0060, with optional\n\u0060warnings\u0060 when capped; API v2 returns \u0060values\u0060/\u0060is_truncated\u0060. Neither\npaginates. API v2 rejects unadvertised names with \u0060unknown_field\u0060;\nLoki returns empty \u0060data\u0060 for unsupported names.\n\n**Note**: This endpoint is currently in Private Beta.\n",
         "operationId": "ListProjectBranchLogFields",
         "responses": {
           "200": {
@@ -9497,7 +9497,7 @@
           "Logs"
         ],
         "summary": "List branch log field values",
-        "description": "Lists the distinct values observed for a low-cardinality stream label\nin the requested time range. Read the \u0060fields\u0060 array from the log fields\nendpoint to discover names available for lookup. An unadvertised name is\nrejected with \u0060unknown_field\u0060; an advertised label with no values in the\nrequested window returns an empty list.\n\nGive the window either as \u0060since\u0060 or as an explicit \u0060start_time\u0060;\nsupplying both is rejected. If neither is given, the previous six hours\nare used. The maximum supported time range is seven days.\n\n**Note**: This endpoint is currently in Private Beta.\n",
+        "description": "Lists distinct values of a field advertised by the log fields endpoint\nin the requested window. Other names return \u0060unknown_field\u0060; an\nadvertised field with no values in the window returns an empty list.\n\nChoose \u0060since\u0060 or \u0060start_time\u0060, never both. The default window is the\nprevious six hours; the maximum is seven days.\n\n**Note**: This endpoint is currently in Private Beta.\n",
         "operationId": "ListProjectBranchLogFieldValues",
         "parameters": [
           {
@@ -11717,7 +11717,19 @@
           "mark_migration_prepared",
           "update_catalog",
           "epc_sync",
-          "epc_endpoint_intent"
+          "epc_endpoint_intent",
+          "upgrade_pg_version_precheck",
+          "upgrade_pg_version_fence",
+          "upgrade_pg_version_prepare",
+          "upgrade_pg_version_run",
+          "upgrade_pg_version_delete_worker",
+          "upgrade_pg_version_create_target",
+          "upgrade_pg_version_validate_target",
+          "upgrade_pg_version_cutover",
+          "upgrade_pg_version_restore",
+          "upgrade_pg_version_restart_compute",
+          "upgrade_pg_version_rollback",
+          "upgrade_pg_version_cleanup"
         ],
         "type": "string",
         "description": "The action performed by the operation",
@@ -11872,6 +11884,54 @@
             {
               "value": "epc_endpoint_intent",
               "name": "EpcEndpointIntent"
+            },
+            {
+              "value": "upgrade_pg_version_precheck",
+              "name": "UpgradePgVersionPrecheck"
+            },
+            {
+              "value": "upgrade_pg_version_fence",
+              "name": "UpgradePgVersionFence"
+            },
+            {
+              "value": "upgrade_pg_version_prepare",
+              "name": "UpgradePgVersionPrepare"
+            },
+            {
+              "value": "upgrade_pg_version_run",
+              "name": "UpgradePgVersionRun"
+            },
+            {
+              "value": "upgrade_pg_version_delete_worker",
+              "name": "UpgradePgVersionDeleteWorker"
+            },
+            {
+              "value": "upgrade_pg_version_create_target",
+              "name": "UpgradePgVersionCreateTarget"
+            },
+            {
+              "value": "upgrade_pg_version_validate_target",
+              "name": "UpgradePgVersionValidateTarget"
+            },
+            {
+              "value": "upgrade_pg_version_cutover",
+              "name": "UpgradePgVersionCutover"
+            },
+            {
+              "value": "upgrade_pg_version_restore",
+              "name": "UpgradePgVersionRestore"
+            },
+            {
+              "value": "upgrade_pg_version_restart_compute",
+              "name": "UpgradePgVersionRestartCompute"
+            },
+            {
+              "value": "upgrade_pg_version_rollback",
+              "name": "UpgradePgVersionRollback"
+            },
+            {
+              "value": "upgrade_pg_version_cleanup",
+              "name": "UpgradePgVersionCleanup"
             }
           ]
         }
@@ -18205,7 +18265,7 @@
           "logql": {
             "minLength": 1,
             "type": "string",
-            "description": "Escape hatch for selections the structured filters cannot express: a\nraw LogQL expression, evaluated against this branch\u0027s log stream.\n\nSupported forms include one stream selector with \u0060=\u0060, \u0060!=\u0060, \u0060=~\u0060,\nand \u0060!~\u0060 matchers, followed by optional line filters using \u0060|=\u0060,\n\u0060!=\u0060, \u0060|~\u0060, and \u0060!~\u0060. Matcher and filter values must be quoted strings.\nFor example, \u0060{service_name=\u0022postgres\u0022} |= \u0022ERROR\u0022\u0060 selects matching\nlog lines containing \u0060ERROR\u0060. Parser stages such as \u0060| json\u0060 and\n\u0060| logfmt\u0060, aggregations, formatting stages such as \u0060label_format\u0060,\n\u0060unwrap\u0060, binary expressions, and multiple stream selectors are not\nsupported. Unsupported expressions return \u0060invalid_logql\u0060.\n\nSupplying this alongside any structured filter is rejected with\n\u0060conflicting_filters\u0060. \u0060limit\u0060, \u0060sort_order\u0060, and the time window\nstill apply. The supported query-language subset may evolve;\nprefer structured filters where they suffice.\n",
+            "description": "LogQL over this branch\u0027s logs: one selector with \u0060=\u0060, \u0060!=\u0060, \u0060=~\u0060,\nor \u0060!~\u0060 matchers, optional string metadata predicates (\u0060| name=\u0022value\u0022\u0060),\nand line filters (\u0060|=\u0060, \u0060!=\u0060, \u0060|~\u0060, \u0060!~\u0060). Quote matcher/filter values.\nMetadata uses normalized scalar attribute names, for example\n\u0060{entity_type=\u0022pg_endpoint\u0022} | log_source=\u0022postgres\u0022\u0060.\n\nParser/formatting stages (\u0060json\u0060, \u0060logfmt\u0060, \u0060label_format\u0060, \u0060unwrap\u0060),\naggregations, binary expressions and multiple selectors return\n\u0060invalid_logql\u0060. Combining LogQL with structured filters returns\n\u0060conflicting_filters\u0060; time, \u0060limit\u0060, and \u0060sort_order\u0060 still apply.\nThe subset may evolve; prefer structured filters when sufficient.\n",
             "example": "{entity_type=\u0022function\u0022} |~ \u0022(?i)timeout\u0022"
           }
         },

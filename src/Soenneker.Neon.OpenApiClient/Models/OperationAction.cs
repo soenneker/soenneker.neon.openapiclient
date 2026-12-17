@@ -155,5 +155,53 @@ namespace Soenneker.Neon.OpenApiClient.Models
         #pragma warning disable CS1591
         EpcEndpointIntent,
         #pragma warning restore CS1591
+        [EnumMember(Value = "upgrade_pg_version_precheck")]
+        #pragma warning disable CS1591
+        UpgradePgVersionPrecheck,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "upgrade_pg_version_fence")]
+        #pragma warning disable CS1591
+        UpgradePgVersionFence,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "upgrade_pg_version_prepare")]
+        #pragma warning disable CS1591
+        UpgradePgVersionPrepare,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "upgrade_pg_version_run")]
+        #pragma warning disable CS1591
+        UpgradePgVersionRun,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "upgrade_pg_version_delete_worker")]
+        #pragma warning disable CS1591
+        UpgradePgVersionDeleteWorker,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "upgrade_pg_version_create_target")]
+        #pragma warning disable CS1591
+        UpgradePgVersionCreateTarget,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "upgrade_pg_version_validate_target")]
+        #pragma warning disable CS1591
+        UpgradePgVersionValidateTarget,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "upgrade_pg_version_cutover")]
+        #pragma warning disable CS1591
+        UpgradePgVersionCutover,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "upgrade_pg_version_restore")]
+        #pragma warning disable CS1591
+        UpgradePgVersionRestore,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "upgrade_pg_version_restart_compute")]
+        #pragma warning disable CS1591
+        UpgradePgVersionRestartCompute,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "upgrade_pg_version_rollback")]
+        #pragma warning disable CS1591
+        UpgradePgVersionRollback,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "upgrade_pg_version_cleanup")]
+        #pragma warning disable CS1591
+        UpgradePgVersionCleanup,
+        #pragma warning restore CS1591
     }
 }

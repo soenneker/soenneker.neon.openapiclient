@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "9A7AEAAE8A213AEC6875998375FBD309FF4BE71966E8E711D7CCC27F27E5FEA659C3C20ACA5C7C1632C67697509E652236FFCA592F2E776AE4C98471C7C5248E",
+  "descriptionHash": "629AA349703A6727876E41EDA88DFAE80229239ECE18D1E72C401F1A3F9F82A01582BC8DE60492406E2475580322BACF6A555E2A84698886389BA0CA51F7F587",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "NeonOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Neon.OpenApiClient",
