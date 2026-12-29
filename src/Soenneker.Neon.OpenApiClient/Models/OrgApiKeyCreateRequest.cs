@@ -35,7 +35,7 @@ namespace Soenneker.Neon.OpenApiClient.Models
         public string KeyName { get => _explicitNullValueKeyName; set { _explicitNullValueKeyName = value; AdditionalData?.Remove("key_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key_name"); else _explicitNullProperties?.Remove("key_name"); } }
         private string _explicitNullValueKeyName = default!;
 #endif
-        /// <summary>If set, the API key can access only this project</summary>
+        /// <summary>If set, the API key can access only this project. A project-scoped key doesn&apos;t inheritits creator&apos;s organization admin permissions. It can&apos;t change the project&apos;s IP allowlistor control access over the public internet or a VPC.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; AdditionalData?.Remove("project_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_id"); else _explicitNullProperties?.Remove("project_id"); } }

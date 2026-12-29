@@ -170,7 +170,7 @@ namespace Soenneker.Neon.OpenApiClient.Projects.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Neon.OpenApiClient.Models.ProjectResponse>(requestInfo, global::Soenneker.Neon.OpenApiClient.Models.ProjectResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the specified project.Configurable properties include the project name, default compute settings, history retention period, and IP allowlist.
+        /// Updates the specified project.Configurable properties include the project name, default compute settings, history retention period, and IP allowlist.For an organization-owned project, you need admin access to the organization, not just the project,to include `allowed_ips`, `block_public_connections`, or `block_vpc_connections` in `project.settings`.Use an organization-wide API key, an organization admin&apos;s personal API key, or an OAuth tokenwith project write access on behalf of an organization admin.With a project-scoped API key, including any of these fields causes the entire request to failwith `404 Not Found`, even if the values are unchanged. Omit these fields when updating other settings.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Neon.OpenApiClient.Models.UpdateProject200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -233,7 +233,7 @@ namespace Soenneker.Neon.OpenApiClient.Projects.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates the specified project.Configurable properties include the project name, default compute settings, history retention period, and IP allowlist.
+        /// Updates the specified project.Configurable properties include the project name, default compute settings, history retention period, and IP allowlist.For an organization-owned project, you need admin access to the organization, not just the project,to include `allowed_ips`, `block_public_connections`, or `block_vpc_connections` in `project.settings`.Use an organization-wide API key, an organization admin&apos;s personal API key, or an OAuth tokenwith project write access on behalf of an organization admin.With a project-scoped API key, including any of these fields causes the entire request to failwith `404 Not Found`, even if the values are unchanged. Omit these fields when updating other settings.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

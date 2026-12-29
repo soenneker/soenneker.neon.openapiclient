@@ -678,7 +678,7 @@
           "Project"
         ],
         "summary": "Update project",
-        "description": "Updates the specified project.\nConfigurable properties include the project name, default compute settings, history retention period, and IP allowlist.\n",
+        "description": "Updates the specified project.\nConfigurable properties include the project name, default compute settings, history retention period, and IP allowlist.\n\nFor an organization-owned project, you need admin access to the organization, not just the project,\nto include \u0060allowed_ips\u0060, \u0060block_public_connections\u0060, or \u0060block_vpc_connections\u0060 in \u0060project.settings\u0060.\nUse an organization-wide API key, an organization admin\u0027s personal API key, or an OAuth token\nwith project write access on behalf of an organization admin.\n\nWith a project-scoped API key, including any of these fields causes the entire request to fail\nwith \u0060404 Not Found\u0060, even if the values are unchanged. Omit these fields when updating other settings.\n",
         "operationId": "UpdateProject",
         "requestBody": {
           "content": {
@@ -11284,7 +11284,7 @@
           "project_id": {
             "pattern": "^[a-z0-9-]{1,60}$",
             "type": "string",
-            "description": "If set, the API key can access only this project"
+            "description": "If set, the API key can access only this project. A project-scoped key doesn\u0027t inherit\nits creator\u0027s organization admin permissions. It can\u0027t change the project\u0027s IP allowlist\nor control access over the public internet or a VPC.\n"
           }
         }
       },
@@ -23151,7 +23151,7 @@
         "project_id": {
           "pattern": "^[a-z0-9-]{1,60}$",
           "type": "string",
-          "description": "If set, the API key can access only this project"
+          "description": "If set, the API key can access only this project. A project-scoped key doesn\u0027t inherit\nits creator\u0027s organization admin permissions. It can\u0027t change the project\u0027s IP allowlist\nor control access over the public internet or a VPC.\n"
         }
       }
     },
